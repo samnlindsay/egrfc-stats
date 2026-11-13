@@ -1501,11 +1501,38 @@ def main():
     opposition_parser.add_argument("name", nargs="+", help="Opposition club name (exact match preferred; unique partial matches are accepted).")
     opposition_parser.add_argument("--format", choices=("html", "pdf"), default="pdf", help="Generate PDF by default with an HTML source copy.")
     opposition_parser.add_argument("--output", help="Output path; defaults under reports/generated/opposition/.")
+    register_parser = subparsers.add_parser("register", help="Generate a filterable club player register and three-view printable summary.")
+    register_parser.add_argument("--start", type=date.fromisoformat, help="First included appearance date (YYYY-MM-DD); defaults to earliest record.")
+    register_parser.add_argument("--end", type=date.fromisoformat, help="Last included appearance date (YYYY-MM-DD); defaults to as-of.")
+    register_parser.add_argument("--as-of", type=date.fromisoformat, default=date.today(), help="Activity reference date (YYYY-MM-DD); defaults to today.")
+    register_parser.add_argument("--format", choices=("html", "pdf"), default="html", help="HTML by default; PDF includes position, activity and ranking views.")
+    register_parser.add_argument("--output", help="Output path; defaults under reports/generated/register/.")
     args = parser.parse_args()
     if args.report_type == "player" and args.top_n < 1:
         parser.error("--top-n must be at least 1")
     generator = ReportGenerator(args.db_path)
     try:
+        if args.report_type == "register":
+            from python.player_register import register_data, register_html
+
+            start = args.start or generator.con.execute("SELECT min(date) FROM player_appearances WHERE date <= ?", [args.as_of]).fetchone()[0] or args.as_of
+            end = args.end or args.as_of
+            if not start <= end <= args.as_of:
+                parser.error("Register dates must satisfy --start <= --end <= --as-of.")
+            data = register_data(generator.con, start, end, args.as_of)
+            crest = _embedded_image(PROJECT_ROOT / "img" / "logos" / "EastGrinstead.png")
+            document = register_html(data, PROJECT_ROOT, crest)
+            output = Path(args.output) if args.output else DEFAULT_REPORT_DIR / "register" / f"players-{start}-{end}-as-of-{args.as_of}.{args.format}"
+            if not output.is_absolute():
+                output = PROJECT_ROOT / output
+            output = output.with_suffix(f".{args.format}")
+            output.parent.mkdir(parents=True, exist_ok=True)
+            html_path = output.with_suffix(".html")
+            html_path.write_text(document, encoding="utf-8")
+            if args.format == "pdf":
+                _export_pdf(html_path, output)
+            print(output)
+            return
         requested = " ".join(args.name).strip()
         if args.report_type == "player":
             content = generator.player_markdown(requested, args.top_n)
