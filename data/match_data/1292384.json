@@ -1,0 +1,59 @@
+{
+    "match_id": "1292384",
+    "season": "2026-2027",
+    "league": "Counties 2 Sussex",
+    "tracked_squad": "1st",
+    "date": "2026-11-14",
+    "teams": [
+        "Seaford",
+        "Ditchling"
+    ],
+    "score": [
+        30,
+        19
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/18868.png",
+        "https://images.englandrugby.com/club_images/6541.png"
+    ],
+    "players": [
+        {
+            "15": "Jack Armstrong",
+            "14": "John Paul Kwun",
+            "13": "Darren Flynn",
+            "12": "william joy",
+            "11": "Josh Ellis-Smith",
+            "10": "Corey Digby-Clarke",
+            "9": "Oli Simmons",
+            "8": "Jason Dubas-Fisher",
+            "7": "Paddy Powney",
+            "6": "Name withheld",
+            "5": "Dominic Joy",
+            "4": "Ben Ritchin",
+            "3": "Nathan Roberts",
+            "2": "Daniel Blunt",
+            "1": "Brendan Strick",
+            "S1": "Jake Davey",
+            "S2": "Rhys Beale",
+            "S3": "Ben Poulton"
+        },
+        {
+            "15": "Takhy Ndiaye Marrero",
+            "14": "Jarrell Bobo",
+            "13": "Connor Nolan",
+            "12": "Teddy Birkbeck",
+            "11": "jonathan Hill",
+            "10": "Alex Hinchliffe",
+            "9": "James Cleary",
+            "8": "Aidas Pikunas",
+            "7": "Charles Jones",
+            "6": "Ollie Van Hoeken",
+            "5": "Gordon Costick",
+            "4": "Samuel Lodge",
+            "3": "billy jones",
+            "2": "Luke Dobson",
+            "1": "James Turner",
+            "S1": "Oscar Wiseman"
+        }
+    ]
+}

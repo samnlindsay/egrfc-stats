@@ -1,0 +1,55 @@
+{
+    "match_id": "1292386",
+    "season": "2026-2027",
+    "league": "Counties 2 Sussex",
+    "tracked_squad": "1st",
+    "date": "2026-11-14",
+    "teams": [
+        "Lewes",
+        "Brighton II"
+    ],
+    "score": [
+        21,
+        12
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/12206.png",
+        "https://images.englandrugby.com/club_images/3218.png"
+    ],
+    "players": [
+        {
+            "15": "Thomas Roy",
+            "14": "Daryl Benson",
+            "13": "Rafferty Green",
+            "12": "Elliott Mills",
+            "11": "Name withheld",
+            "10": "Jack Soltermann",
+            "9": "Harry Rees",
+            "8": "Louis Medhurst",
+            "7": "Ben Butler",
+            "6": "Toby Duncan",
+            "5": "Harry Taylor",
+            "4": "Jack Bradford",
+            "3": "Ian Thomas",
+            "2": "Benjamin Simmonds",
+            "1": "Fearghus Gage",
+            "S1": "Alfie Green",
+            "S2": "Thomas Petty",
+            "S3": "Adam Hutchings"
+        },
+        {
+            "15": "Simon Lilley",
+            "14": "Tom Foster",
+            "13": "Ibrahim Bangura",
+            "12": "Jonah Parker",
+            "11": "Zak Ellenger",
+            "10": "Lucas Marsden",
+            "9": "Luke Booth",
+            "8": "Frederick Tilley",
+            "7": "Jake Blackburn",
+            "6": "Andrew Rowlandson",
+            "5": "Andrew Forrester",
+            "4": "Oliver Gaston"
+        }
+    ]
+}

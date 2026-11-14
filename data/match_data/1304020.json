@@ -1,0 +1,39 @@
+{
+    "match_id": "1304020",
+    "season": "2026-2027",
+    "league": "Harvey's Brewery Counties 3 Sussex",
+    "tracked_squad": "2nd",
+    "date": "2026-11-14",
+    "teams": [
+        "Hastings & Bexhill II",
+        "East Grinstead II"
+    ],
+    "score": [
+        43,
+        17
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/9654.png",
+        "https://images.englandrugby.com/club_images/7136.png"
+    ],
+    "players": [
+        {},
+        {
+            "15": "No lineup to show.",
+            "14": "Benjamin Green",
+            "13": "Alistair Moffatt",
+            "12": "Louis Duvall",
+            "11": "Thomas Byron",
+            "10": "Samuel McCarthy",
+            "8": "Henry Weller",
+            "7": "Dylan Hammocks",
+            "6": "GWYN TAYLOR",
+            "5": "Name withheld",
+            "4": "Gregory Brack",
+            "3": "Peter Morley",
+            "2": "Alfie Fuller",
+            "1": "Reggie Harris",
+            "S1": "Idris Lawal"
+        }
+    ]
+}

@@ -1,0 +1,57 @@
+{
+    "match_id": "1292387",
+    "season": "2026-2027",
+    "league": "Counties 2 Sussex",
+    "tracked_squad": "1st",
+    "date": "2026-11-14",
+    "teams": [
+        "Shoreham",
+        "Hove II"
+    ],
+    "score": [
+        41,
+        29
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/19257.png",
+        "https://images.englandrugby.com/club_images/10504.png"
+    ],
+    "players": [
+        {
+            "15": "Darren Locke",
+            "14": "Ewan Shepherd",
+            "13": "Connor Fairhall",
+            "12": "Noah Rudge",
+            "11": "Sean Shepherd",
+            "10": "Adam Fear",
+            "9": "Name withheld",
+            "8": "Steven Goater",
+            "7": "Finnbar Broxup",
+            "6": "Louie Bryant",
+            "5": "Thomas Miller",
+            "4": "George Thomas",
+            "3": "Mark Lavery",
+            "2": "Daryn Clarke",
+            "1": "Michael Shaw",
+            "S1": "Ben French",
+            "S2": "David Ayres",
+            "S3": "Axl Wood"
+        },
+        {
+            "15": "Dylan Jones",
+            "14": "Ruaridh Morgan",
+            "13": "Toby Reed",
+            "12": "Tom Holborn",
+            "11": "josh Sloman",
+            "10": "Gabriel Rudge-Williams",
+            "9": "Issac Thomas",
+            "8": "Dylan Daniels",
+            "7": "George Brown",
+            "6": "Adrian Shergold",
+            "5": "Benjamin Stokes",
+            "4": "Jack Portman",
+            "3": "Thibaut Julienne",
+            "2": "Thomas Berry"
+        }
+    ]
+}

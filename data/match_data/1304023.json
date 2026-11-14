@@ -1,0 +1,64 @@
+{
+    "match_id": "1304023",
+    "season": "2026-2027",
+    "league": "Harvey's Brewery Counties 3 Sussex",
+    "tracked_squad": "2nd",
+    "date": "2026-11-14",
+    "teams": [
+        "Haywards Heath II",
+        "Horsham Barbarians"
+    ],
+    "score": [
+        53,
+        15
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/9777.png",
+        "https://images.englandrugby.com/club_images/10451.png"
+    ],
+    "players": [
+        {
+            "15": "Roscoe Atkins",
+            "14": "Rory Robinson",
+            "13": "Josh Jones",
+            "12": "Matthew Smith",
+            "11": "Herlander Mbunga",
+            "10": "Christopher Neill",
+            "9": "Tom Butler",
+            "8": "Geoffrey Bridges",
+            "7": "Barrow Matthew",
+            "6": "Ellis Dubois",
+            "5": "Finlay Furse",
+            "4": "Charles Fenwick",
+            "3": "Elliott Higgin",
+            "2": "Marcus Pemberton",
+            "1": "Taylor Seymour",
+            "S1": "Henry Dickson",
+            "S2": "Martin Mcdonagh",
+            "S3": "Karl Wicking",
+            "S4": "Christopher Hallam",
+            "S5": "Edward Newey"
+        },
+        {
+            "15": "Thomas White",
+            "14": "Antoni Rykala",
+            "13": "Josh Beard",
+            "12": "Nicholas Sage",
+            "11": "Adam Mccartney",
+            "10": "Marcus Trethewey",
+            "9": "Guy Turok",
+            "8": "Cole Slabbert",
+            "7": "Rory Cormack",
+            "6": "Max Elliott",
+            "5": "Benjamin Long",
+            "4": "zachariah woollard",
+            "3": "Stephen Etherington",
+            "2": "Steve Dunster",
+            "1": "Jim Richards",
+            "S1": "Graham Miller",
+            "S2": "Luke Edwards",
+            "S3": "Joseph Freeman",
+            "S5": "Richard Henderson"
+        }
+    ]
+}

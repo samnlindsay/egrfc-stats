@@ -1,0 +1,57 @@
+{
+    "match_id": "1292385",
+    "season": "2026-2027",
+    "league": "Counties 2 Sussex",
+    "tracked_squad": "1st",
+    "date": "2026-11-14",
+    "teams": [
+        "East Grinstead",
+        "Eastbourne II"
+    ],
+    "score": [
+        80,
+        0
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/7134.png",
+        "https://images.englandrugby.com/club_images/7213.png"
+    ],
+    "players": [
+        {
+            "15": "Mattie Kenward",
+            "14": "William Roberts",
+            "13": "Ted Hardisty",
+            "12": "Tom Mooney",
+            "11": "James Bull",
+            "10": "Noah Roberts",
+            "9": "Name withheld",
+            "8": "Owen Peel",
+            "7": "Rory evans",
+            "6": "Daniel Harding",
+            "5": "Samuel Lindsay-Mccall",
+            "4": "John Peaty",
+            "3": "Guy Collins",
+            "2": "Benjamin Tottman",
+            "1": "Joshua Brimecombe",
+            "S1": "George Beet",
+            "S2": "Oscar Staples",
+            "S3": "James Randall"
+        },
+        {
+            "15": "Louis Paal",
+            "14": "Freddie Hayes",
+            "13": "Teddy Groves",
+            "12": "Maximus Smith",
+            "11": "Owen Parkins",
+            "10": "Louis Nicholls",
+            "9": "Felix Hawthorne",
+            "8": "Michael Morehen",
+            "7": "Trystan Mocke",
+            "6": "Jason Howell",
+            "5": "Alun Cranch",
+            "4": "Connor wildridge",
+            "3": "Jens Welford",
+            "2": "Joseph Bettles"
+        }
+    ]
+}
