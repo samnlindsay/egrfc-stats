@@ -2,6 +2,11 @@
   {
     "player": "Mark Oliver",
     "first_xv": 12,
-    "second_xv": 108
+    "second_xv": 108  
+  },
+  {
+    "player": "John Peaty",
+    "first_xv": 180,
+    "second_xv": 20
   }
 ]

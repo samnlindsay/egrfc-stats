@@ -123,6 +123,13 @@ def _extract_header_fields(card) -> tuple[str | None, str | None]:
     return date_text, competition
 
 
+def _extract_team_id(href: str) -> int | None:
+    """Read a numeric RFU team identifier from a team link."""
+    query = parse_qs(urlparse(href).query)
+    identifier = query.get("team", query.get("teamId", [""]))[0]
+    return int(identifier) if identifier.isdigit() else None
+
+
 def _extract_match_row(card, season: str) -> dict | None:
     """Extract one match record from a result card."""
     home_node = card.select_one(".coh-style-right-comp-name.fnr-align-right.c065-link")
@@ -149,20 +156,29 @@ def _extract_match_row(card, season: str) -> dict | None:
         "competition": competition,
         "home_team": home_node.get_text(" ", strip=True),
         "away_team": away_node.get_text(" ", strip=True),
+        "home_team_id": _extract_team_id(str(home_node.get("href", ""))),
+        "away_team_id": _extract_team_id(str(away_node.get("href", ""))),
         "home_score": home_score,
         "away_score": away_score,
     }
 
 
-def fetch_team_results_for_season(team_id: int, season: str, timeout: int = 30) -> list[dict]:
+def fetch_team_results_for_season(
+    team_id: int, season: str, timeout: int = 30, *, strict: bool = False
+) -> list[dict]:
     """Fetch and parse one season of RFU results for a team."""
     url = f"{BASE_URL}?team={team_id}&season={season}#results"
 
     try:
         response = requests.get(url, headers=HEADERS, timeout=timeout)
         response.raise_for_status()
+        if strict and (response.status_code == 202
+                       or "we need to verify that you're not a robot" in response.text.casefold()):
+            raise requests.HTTPError(f"RFU verification challenge for team {team_id}, season {season}", response=response)
     except requests.RequestException as exc:
         logging.error("Failed to fetch season %s for team %s: %s", season, team_id, exc)
+        if strict:
+            raise
         return []
 
     soup = BeautifulSoup(response.text, "html.parser")

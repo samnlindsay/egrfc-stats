@@ -1,5 +1,26 @@
 # egrfc-stats
 
+## Standalone RFU club histories
+
+Extract historic results and published player lineups for arbitrary RFU team IDs,
+independently of the EGRFC backend:
+
+```bash
+python -m python.rfu_club_history --teams Ditchling --start-year 2025
+```
+
+Repeat the command for incremental updates. Maintain `TEAMS_OF_INTEREST` in
+[python/rfu_club_history.py](python/rfu_club_history.py).
+See [the extraction guide](docs/rfu-club-history.md) and
+[the analysis notebook](python/rfu_club_history_exploration.ipynb).
+
+The [Club & Player Explorer](club-player-explorer.html) investigates squad sizes,
+cross-club player careers, squad shares and league history. Build all cached data
+with `python -m python.rfu_club_history --all --offline`, then serve the repository
+with `python -m http.server 8765` and open `/club-player-explorer.html`.
+Use `python -m python.rfu_club_history --all` for a bulk match and league update,
+or add `--leagues-only` to collect standings without revisiting match pages.
+
 ## Canonical backend build
 
 This repo now includes a canonical DuckDB backend pipeline focused on stable, queryable tables for frontend features.

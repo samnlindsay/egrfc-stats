@@ -1,0 +1,56 @@
+{
+    "match_id": "1304025",
+    "season": "2026-2027",
+    "league": "Harvey's Brewery Counties 3 Sussex",
+    "tracked_squad": "2nd",
+    "date": "2026-11-21",
+    "teams": [
+        "East Grinstead II",
+        "Worthing III"
+    ],
+    "score": [
+        45,
+        5
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/7136.png",
+        "https://images.englandrugby.com/club_images/127674.png"
+    ],
+    "players": [
+        {
+            "15": "Benjamin Green",
+            "14": "Nathan Randall",
+            "13": "Alistair Moffatt",
+            "12": "Louis Duvall",
+            "11": "James Randall",
+            "10": "Henry Weller",
+            "9": "Jude Lavender",
+            "8": "Thomas Byron",
+            "7": "Josh Weaver",
+            "6": "Gregory Brack",
+            "5": "Peter Morley",
+            "4": "Oscar Staples",
+            "3": "Alfie Fuller",
+            "2": "George Beet",
+            "1": "Dylan Hammocks",
+            "S1": "Reggie Harris",
+            "S2": "Frankie Harris",
+            "S3": "Thomas McMahon"
+        },
+        {
+            "15": "Jack Noble",
+            "14": "Dominic Clark",
+            "13": "Ash Rowland",
+            "12": "Joseph Waygood",
+            "10": "Benjamin Champion-West",
+            "9": "Nicholas Choate",
+            "8": "Toby Hother",
+            "7": "Dominic Phillips",
+            "6": "Simon Miles",
+            "5": "Elliot Burgess",
+            "4": "Joshua Jayes",
+            "2": "Adam Clarke",
+            "1": "William Hipkin"
+        }
+    ]
+}

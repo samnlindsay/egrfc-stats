@@ -37371,10 +37371,13 @@
             "East Grinstead"
         ],
         "score": [
-            null,
-            null
+            "",
+            "WO"
         ],
-        "logos": [],
+        "logos": [
+            "https://images.englandrugby.com/club_images/3218.png",
+            "https://images.englandrugby.com/club_images/7134.png"
+        ],
         "players": [
             {},
             {}
@@ -37391,13 +37394,54 @@
             "Shoreham"
         ],
         "score": [
-            null,
-            null
+            76,
+            22
         ],
-        "logos": [],
+        "logos": [
+            "https://images.englandrugby.com/club_images/6541.png",
+            "https://images.englandrugby.com/club_images/19257.png"
+        ],
         "players": [
-            {},
-            {}
+            {
+                "15": "Nick Whitley-Jones",
+                "14": "James Turner",
+                "13": "Sonny Smyth",
+                "12": "Adam Crook",
+                "11": "Takhy Ndiaye Marrero",
+                "10": "Ben Poulton",
+                "9": "Teddy Birkbeck",
+                "8": "Jarrell Bobo",
+                "7": "Aidas Pikunas",
+                "6": "billy jones",
+                "5": "Charles Jones",
+                "4": "Ollie Van Hoeken",
+                "3": "James Fleming",
+                "2": "Samuel Lodge",
+                "1": "Gordon Costick",
+                "S1": "Edwin Nower",
+                "S2": "Rufus Curd",
+                "S3": "jenson Taylor"
+            },
+            {
+                "15": "Darren Locke",
+                "14": "Finnbar Broxup",
+                "13": "Sean Shepherd",
+                "12": "Connor Fairhall",
+                "11": "Harry Cracknell",
+                "10": "Adam Fear",
+                "9": "Jakob Smith",
+                "8": "Steven Goater",
+                "7": "Name withheld",
+                "6": "Louie Bryant",
+                "5": "Ben French",
+                "4": "Thomas Miller",
+                "3": "George Thomas",
+                "2": "Mark Lavery",
+                "1": "Daryn Clarke",
+                "S1": "Michael Shaw",
+                "S2": "Arron Allison",
+                "S3": "Christopher Reynolds"
+            }
         ]
     },
     {
@@ -37411,13 +37455,50 @@
             "Seaford"
         ],
         "score": [
-            null,
-            null
+            15,
+            36
         ],
-        "logos": [],
+        "logos": [
+            "https://images.englandrugby.com/club_images/7213.png",
+            "https://images.englandrugby.com/club_images/18868.png"
+        ],
         "players": [
-            {},
-            {}
+            {
+                "15": "Teddy Groves",
+                "14": "Owen Parkins",
+                "13": "Cameron Foley",
+                "12": "Harrison Bourne",
+                "11": "Maximus Smith",
+                "10": "Louis Nicholls",
+                "9": "Name withheld",
+                "8": "Michael Morehen",
+                "7": "Layton Smith",
+                "6": "Archie McConnochie",
+                "5": "Sean Groombridge",
+                "4": "Trystan Mocke",
+                "3": "Toby Slaughter",
+                "2": "Joseph Bettles",
+                "1": "Joshua King",
+                "S1": "William Price",
+                "S2": "John Paul Kwun",
+                "S3": "Jake Davey"
+            },
+            {
+                "15": "Jack Armstrong",
+                "14": "Paul Burns",
+                "13": "Corey Digby-Clarke",
+                "12": "Oli Simmons",
+                "11": "Paddy Powney",
+                "10": "Charlie Guest",
+                "9": "Ben Ritchin",
+                "8": "Dominic Joy",
+                "7": "Daniel Blunt",
+                "6": "Felix Roberts",
+                "5": "Nathan Roberts",
+                "4": "Bradley Tait",
+                "3": "Rhys Beale",
+                "2": "Laurie Weisz"
+            }
         ]
     },
     {
@@ -37431,13 +37512,35 @@
             "Horsham II"
         ],
         "score": [
-            null,
-            null
+            "WO",
+            ""
         ],
-        "logos": [],
+        "logos": [
+            "https://images.englandrugby.com/club_images/10504.png",
+            "https://images.englandrugby.com/club_images/10450.png"
+        ],
         "players": [
             {},
-            {}
+            {
+                "15": "Thomas Berry",
+                "14": "Dylan Jones",
+                "13": "Ruaridh Morgan",
+                "12": "Thomas Kentell",
+                "11": "Tom Holborn",
+                "10": "josh Sloman",
+                "9": "Dominic Woodfine",
+                "8": "Gabriel Rudge-Williams",
+                "7": "Issac Thomas",
+                "6": "Dylan Daniels",
+                "5": "Carl Buckland",
+                "4": "Name withheld",
+                "3": "Adrian Shergold",
+                "2": "Benjamin Stokes",
+                "1": "Ryan Storer",
+                "S1": "Lennon Packwood",
+                "S2": "Ben Stephens",
+                "S3": "Toby Reed"
+            }
         ]
     },
     {
@@ -37451,13 +37554,51 @@
             "Lewes"
         ],
         "score": [
-            null,
-            null
+            8,
+            26
         ],
-        "logos": [],
+        "logos": [
+            "https://images.englandrugby.com/club_images/3659.png",
+            "https://images.englandrugby.com/club_images/12206.png"
+        ],
         "players": [
-            {},
-            {}
+            {
+                "15": "Oscar John",
+                "14": "Ben Mclaren",
+                "13": "Aidan Baker",
+                "12": "Oliver Lewis",
+                "11": "Tomer Teichmann",
+                "10": "Toby Lewis",
+                "9": "Daniel Thewlis",
+                "8": "Jarod Van blerk",
+                "7": "Paul Greenhalgh",
+                "6": "Yasin Chowdhury",
+                "5": "Tom Betts",
+                "4": "Freddie Collingbourne",
+                "3": "Kyle Tucker",
+                "2": "Bailey Upton",
+                "1": "Ben Tuvey",
+                "S1": "Adam Lane",
+                "S2": "Morgan Hill",
+                "S3": "Charlie Coles"
+            },
+            {
+                "15": "Thomas Roy",
+                "14": "Name withheld",
+                "13": "Rafferty Green",
+                "12": "Daryl Benson",
+                "11": "Harry Rees",
+                "10": "Harry Taylor",
+                "9": "Sean Frederick Mangan",
+                "8": "Fearghus Gage",
+                "7": "Jack Bradford",
+                "6": "Archie Rayner",
+                "5": "Benjamin Simmonds",
+                "4": "Ian Thomas",
+                "3": "Alfie Green",
+                "2": "Thomas Petty",
+                "1": "Daryl Benson"
+            }
         ]
     },
     {
@@ -37471,10 +37612,13 @@
             "Hastings & Bexhill II"
         ],
         "score": [
-            null,
-            null
+            "WO",
+            ""
         ],
-        "logos": [],
+        "logos": [
+            "https://images.englandrugby.com/club_images/5919.png",
+            "https://images.englandrugby.com/club_images/9654.png"
+        ],
         "players": [
             {},
             {}
@@ -37491,13 +37635,49 @@
             "Worthing III"
         ],
         "score": [
-            null,
-            null
+            45,
+            5
         ],
-        "logos": [],
+        "logos": [
+            "https://images.englandrugby.com/club_images/7136.png",
+            "https://images.englandrugby.com/club_images/127674.png"
+        ],
         "players": [
-            {},
-            {}
+            {
+                "15": "Benjamin Green",
+                "14": "Nathan Randall",
+                "13": "Alistair Moffatt",
+                "12": "Louis Duvall",
+                "11": "James Randall",
+                "10": "Henry Weller",
+                "9": "Jude Lavender",
+                "8": "Thomas Byron",
+                "7": "Josh Weaver",
+                "6": "Gregory Brack",
+                "5": "Peter Morley",
+                "4": "Oscar Staples",
+                "3": "Alfie Fuller",
+                "2": "George Beet",
+                "1": "Dylan Hammocks",
+                "S1": "Reggie Harris",
+                "S2": "Frankie Harris",
+                "S3": "Thomas McMahon"
+            },
+            {
+                "15": "Jack Noble",
+                "14": "Dominic Clark",
+                "13": "Ash Rowland",
+                "12": "Joseph Waygood",
+                "10": "Benjamin Champion-West",
+                "9": "Nicholas Choate",
+                "8": "Toby Hother",
+                "7": "Dominic Phillips",
+                "6": "Simon Miles",
+                "5": "Elliot Burgess",
+                "4": "Joshua Jayes",
+                "2": "Adam Clarke",
+                "1": "William Hipkin"
+            }
         ]
     },
     {
@@ -37511,10 +37691,13 @@
             "Crawley"
         ],
         "score": [
-            null,
-            null
+            "",
+            "WO"
         ],
-        "logos": [],
+        "logos": [
+            "https://images.englandrugby.com/club_images/10451.png",
+            "https://images.englandrugby.com/club_images/5807.png"
+        ],
         "players": [
             {},
             {}
@@ -37531,13 +37714,54 @@
             "Haywards Heath II"
         ],
         "score": [
-            null,
-            null
+            24,
+            22
         ],
-        "logos": [],
+        "logos": [
+            "https://images.englandrugby.com/club_images/23445.png",
+            "https://images.englandrugby.com/club_images/9777.png"
+        ],
         "players": [
-            {},
-            {}
+            {
+                "15": "Finnley Harman",
+                "14": "Ryan Bate",
+                "13": "Oisin Mcwalter",
+                "12": "Ethan Baldwin",
+                "11": "Piers Oliver",
+                "10": "Jordan Heir",
+                "9": "Martin Reeves",
+                "8": "Jacob Bilton",
+                "7": "Thomas Booth",
+                "6": "Adam Palmer",
+                "5": "James Crisp",
+                "4": "Stephen Hartfield",
+                "3": "Charles Rumary",
+                "2": "Matthew Pratt",
+                "1": "Matthew Longhurst",
+                "S1": "Davy Armstrong",
+                "S2": "James Edwards",
+                "S3": "Matt Parish"
+            },
+            {
+                "15": "Rory Robinson",
+                "14": "Thomas Farmer",
+                "13": "Josh Jones",
+                "12": "Edward Newey",
+                "11": "Herlander Mbunga",
+                "10": "Roscoe Atkins",
+                "9": "Alexander Chard",
+                "8": "Tiaan Coetzee",
+                "7": "Jacob Bates",
+                "6": "Ellis Dubois",
+                "5": "Gareth Fergusson",
+                "4": "Tristan Southern",
+                "3": "Harrison Thomas Edwards",
+                "2": "Karl Wicking",
+                "1": "Taylor Seymour",
+                "S1": "Matthew Linthwaite",
+                "S2": "Henry Dickson",
+                "S3": "Martin Mcdonagh"
+            }
         ]
     },
     {
@@ -37551,13 +37775,51 @@
             "Royals RFC"
         ],
         "score": [
-            null,
-            null
+            22,
+            45
         ],
-        "logos": [],
+        "logos": [
+            "https://images.englandrugby.com/club_images/17257.png",
+            "https://images.englandrugby.com/club_images/94051.png"
+        ],
         "players": [
-            {},
-            {}
+            {
+                "15": "Jonathan Brookstein",
+                "14": "Shaye Elgar",
+                "13": "Ewan Callaway",
+                "12": "Tom Doherty",
+                "11": "Name withheld",
+                "10": "Jake Fisher",
+                "9": "Oliver Lowdell",
+                "8": "Ivan Jones",
+                "7": "Charles Payne",
+                "6": "Lewis Oakey",
+                "5": "Keith Beckley",
+                "4": "Harry Dunk",
+                "3": "Daniel Greenfield",
+                "2": "Joseph Billinghurst",
+                "1": "Samuel Mcsorley",
+                "S1": "James Ruff"
+            },
+            {
+                "15": "Aidan Loane",
+                "14": "George Burke",
+                "13": "Connor Devenny",
+                "12": "Hamish Mackie",
+                "11": "Oscar England",
+                "10": "Oliver Treco",
+                "9": "Pearse Moloney",
+                "8": "Cameron Queree",
+                "7": "Fraser George",
+                "6": "John James Le Feuvre",
+                "5": "Brodie Sutton",
+                "4": "Lewis Ham-Howes",
+                "3": "Patrick Crossley",
+                "2": "Tristan Burns",
+                "1": "Jake Dillon",
+                "S1": "Finn Macfarlane",
+                "S2": "Corne Visagie"
+            }
         ]
     },
     {
@@ -37727,8 +37989,8 @@
         "tracked_squad": "2nd",
         "date": "2026-12-05",
         "teams": [
-            "Uckfield",
-            "East Grinstead II"
+            "East Grinstead II",
+            "Uckfield"
         ],
         "score": [
             null,
@@ -38727,8 +38989,8 @@
         "tracked_squad": "2nd",
         "date": "2027-02-13",
         "teams": [
-            "Hastings & Bexhill II",
-            "Uckfield"
+            "Uckfield",
+            "Hastings & Bexhill II"
         ],
         "score": [
             null,
@@ -39127,8 +39389,8 @@
         "tracked_squad": "2nd",
         "date": "2027-03-06",
         "teams": [
-            "Hastings & Bexhill II",
-            "Crowborough II"
+            "Crowborough II",
+            "Hastings & Bexhill II"
         ],
         "score": [
             null,
@@ -39247,8 +39509,8 @@
         "tracked_squad": "2nd",
         "date": "2027-03-20",
         "teams": [
-            "East Grinstead II",
-            "Uckfield"
+            "Uckfield",
+            "East Grinstead II"
         ],
         "score": [
             null,

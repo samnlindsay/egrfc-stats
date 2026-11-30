@@ -1,0 +1,58 @@
+{
+    "match_id": "1292389",
+    "season": "2026-2027",
+    "league": "Counties 2 Sussex",
+    "tracked_squad": "1st",
+    "date": "2026-11-21",
+    "teams": [
+        "Burgess Hill",
+        "Lewes"
+    ],
+    "score": [
+        8,
+        26
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/3659.png",
+        "https://images.englandrugby.com/club_images/12206.png"
+    ],
+    "players": [
+        {
+            "15": "Oscar John",
+            "14": "Ben Mclaren",
+            "13": "Aidan Baker",
+            "12": "Oliver Lewis",
+            "11": "Tomer Teichmann",
+            "10": "Toby Lewis",
+            "9": "Daniel Thewlis",
+            "8": "Jarod Van blerk",
+            "7": "Paul Greenhalgh",
+            "6": "Yasin Chowdhury",
+            "5": "Tom Betts",
+            "4": "Freddie Collingbourne",
+            "3": "Kyle Tucker",
+            "2": "Bailey Upton",
+            "1": "Ben Tuvey",
+            "S1": "Adam Lane",
+            "S2": "Morgan Hill",
+            "S3": "Charlie Coles"
+        },
+        {
+            "15": "Thomas Roy",
+            "14": "Name withheld",
+            "13": "Rafferty Green",
+            "12": "Daryl Benson",
+            "11": "Harry Rees",
+            "10": "Harry Taylor",
+            "9": "Sean Frederick Mangan",
+            "8": "Fearghus Gage",
+            "7": "Jack Bradford",
+            "6": "Archie Rayner",
+            "5": "Benjamin Simmonds",
+            "4": "Ian Thomas",
+            "3": "Alfie Green",
+            "2": "Thomas Petty",
+            "1": "Daryl Benson"
+        }
+    ]
+}

@@ -1,0 +1,61 @@
+{
+    "match_id": "1292392",
+    "season": "2026-2027",
+    "league": "Counties 2 Sussex",
+    "tracked_squad": "1st",
+    "date": "2026-11-21",
+    "teams": [
+        "Ditchling",
+        "Shoreham"
+    ],
+    "score": [
+        76,
+        22
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/6541.png",
+        "https://images.englandrugby.com/club_images/19257.png"
+    ],
+    "players": [
+        {
+            "15": "Nick Whitley-Jones",
+            "14": "James Turner",
+            "13": "Sonny Smyth",
+            "12": "Adam Crook",
+            "11": "Takhy Ndiaye Marrero",
+            "10": "Ben Poulton",
+            "9": "Teddy Birkbeck",
+            "8": "Jarrell Bobo",
+            "7": "Aidas Pikunas",
+            "6": "billy jones",
+            "5": "Charles Jones",
+            "4": "Ollie Van Hoeken",
+            "3": "James Fleming",
+            "2": "Samuel Lodge",
+            "1": "Gordon Costick",
+            "S1": "Edwin Nower",
+            "S2": "Rufus Curd",
+            "S3": "jenson Taylor"
+        },
+        {
+            "15": "Darren Locke",
+            "14": "Finnbar Broxup",
+            "13": "Sean Shepherd",
+            "12": "Connor Fairhall",
+            "11": "Harry Cracknell",
+            "10": "Adam Fear",
+            "9": "Jakob Smith",
+            "8": "Steven Goater",
+            "7": "Name withheld",
+            "6": "Louie Bryant",
+            "5": "Ben French",
+            "4": "Thomas Miller",
+            "3": "George Thomas",
+            "2": "Mark Lavery",
+            "1": "Daryn Clarke",
+            "S1": "Michael Shaw",
+            "S2": "Arron Allison",
+            "S3": "Christopher Reynolds"
+        }
+    ]
+}
