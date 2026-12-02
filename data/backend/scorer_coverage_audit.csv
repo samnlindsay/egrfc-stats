@@ -21,7 +21,7 @@ game_id,date,season,squad,opposition,game_type,result,captain,motm,pitchero_matc
 2026-12-12_2nd_Haywards_Heath,2026-12-12,2026/27,2nd,Haywards Heath II,League,,,,,,,,,False,False
 2026-12-05_1st_Lewes,2026-12-05,2026/27,1st,Lewes,League,,Rory Evans,,,,,,,False,False
 2026-12-05_2nd_Uckfield,2026-12-05,2026/27,2nd,Uckfield,League,,,,,,,,,False,False
-2026-11-28_2nd_Royals,2026-11-28,2026/27,2nd,Royals,League,,George Beet,Josh Weaver,,,,,,False,False
+2026-11-28_2nd_Royals,2026-11-28,2026/27,2nd,Royals,League,L,George Beet,Josh Weaver,,,,,,False,False
 2026-11-21_1st_Brighton,2026-11-21,2026/27,1st,Brighton II,League,,,,,,,,,False,False
 2026-11-21_2nd_Worthing,2026-11-21,2026/27,2nd,Worthing III,League,W,George Beet,Frankie Harris,,"{""Ali Moffatt"": 1, ""Dylan Hammocks"": 1, ""Henry Weller"": 1, ""James Randall"": 2, ""Josh Weaver"": 2, ""Louis Duvall"": 1, ""Nathan Randall"": 1, ""PENALTY"": 1, ""Tom Byron"": 1}","{""Ben Green"": 6}",,,True,False
 2026-11-14_1st_Eastbourne,2026-11-14,2026/27,1st,Eastbourne II,League,W,Rory Evans,Josh Brimecombe,,"{""Dan Harding"": 1, ""James Randall"": 1, ""Josh Brimecombe"": 3, ""Noah Roberts"": 1, ""Sam Lindsay-McCall"": 2, ""Will Longstaff"": 3, ""Will Roberts"": 1}","{""Luke Maker"": 6, ""Noah Roberts"": 4}",,,True,False
