@@ -19,8 +19,8 @@ game_id,date,season,squad,opposition,game_type,result,captain,motm,pitchero_matc
 2027-01-16_2nd_Pulborough,2027-01-16,2026/27,2nd,Pulborough II,League,,,,,,,,,False,False
 2026-12-12_1st_Burgess_Hill,2026-12-12,2026/27,1st,Burgess Hill,League,,,,,,,,,False,False
 2026-12-12_2nd_Haywards_Heath,2026-12-12,2026/27,2nd,Haywards Heath II,League,,,,,,,,,False,False
-2026-12-05_1st_Lewes,2026-12-05,2026/27,1st,Lewes,League,,Rory Evans,,,,,,,False,False
-2026-12-05_2nd_Uckfield,2026-12-05,2026/27,2nd,Uckfield,League,,,,,,,,,False,False
+2026-12-05_1st_Lewes,2026-12-05,2026/27,1st,Lewes,League,W,Rory Evans,Josh Brimecombe,,"{""Dan Harding"": 2, ""Josh Brimecombe"": 1, ""Owen Peel"": 2}","{""Noah Roberts"": 4}",,,True,False
+2026-12-05_2nd_Uckfield,2026-12-05,2026/27,2nd,Uckfield,League,W,George Beet,,,"{""George Naylor"": 1, ""Henry Weller"": 2, ""Ryland Thomas"": 1, ""Tristan"": 1}","{""Ben Green"": 3}",,,True,False
 2026-11-28_2nd_Royals,2026-11-28,2026/27,2nd,Royals,League,L,George Beet,Josh Weaver,,,,,,False,False
 2026-11-21_1st_Brighton,2026-11-21,2026/27,1st,Brighton II,League,,,,,,,,,False,False
 2026-11-21_2nd_Worthing,2026-11-21,2026/27,2nd,Worthing III,League,W,George Beet,Frankie Harris,,"{""Ali Moffatt"": 1, ""Dylan Hammocks"": 1, ""Henry Weller"": 1, ""James Randall"": 2, ""Josh Weaver"": 2, ""Louis Duvall"": 1, ""Nathan Randall"": 1, ""PENALTY"": 1, ""Tom Byron"": 1}","{""Ben Green"": 6}",,,True,False

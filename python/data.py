@@ -814,7 +814,7 @@ class DataExtractor:
                 'drive': self._get_row_value(row, layout["drive"]).lower() == 'x',
                 'crusaders': self._get_row_value(row, layout["crusaders"]).lower() == 'x',
                 'transfer': self._get_row_value(row, layout["transfer"]).lower() == 'x',
-                'flyby': self._get_row_value(row, layout["flyby"]).lower() == 'x',
+                'flyby': self._get_row_value(row, layout["flyby"]).lower() in {'1', '2', 'x'},
             }
             lineouts_data.append(lineout_data)
         

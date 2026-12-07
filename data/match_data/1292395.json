@@ -1,0 +1,55 @@
+{
+    "match_id": "1292395",
+    "season": "2026-2027",
+    "league": "Counties 2 Sussex",
+    "tracked_squad": "1st",
+    "date": "2026-12-05",
+    "teams": [
+        "Shoreham",
+        "Eastbourne II"
+    ],
+    "score": [
+        71,
+        17
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/19257.png",
+        "https://images.englandrugby.com/club_images/7213.png"
+    ],
+    "players": [
+        {
+            "15": "David Ayres",
+            "14": "Nathan Funnell",
+            "13": "Sean Shepherd",
+            "12": "Connor Fairhall",
+            "11": "Ewan Shepherd",
+            "10": "Adam Fear",
+            "9": "Archie Winter",
+            "8": "Steven Goater",
+            "7": "Finnbar Broxup",
+            "6": "Louie Bryant",
+            "5": "Name withheld",
+            "4": "Thomas Miller",
+            "3": "George Thomas",
+            "2": "Mark Lavery",
+            "1": "Daryn Clarke",
+            "S1": "Arron Allison",
+            "S2": "Ben French",
+            "S3": "Owen Parkins"
+        },
+        {
+            "15": "Cameron Foley",
+            "14": "Harrison Bourne",
+            "13": "Teddy Groves",
+            "12": "Louis Nicholls",
+            "11": "Felix Hawthorne",
+            "10": "Layton Smith",
+            "9": "Michael Morehen",
+            "8": "Sean Groombridge",
+            "7": "Trystan Mocke",
+            "6": "Alun Cranch",
+            "5": "Joseph Bettles",
+            "4": "Jens Welford"
+        }
+    ]
+}

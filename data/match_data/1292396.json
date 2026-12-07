@@ -1,0 +1,55 @@
+{
+    "match_id": "1292396",
+    "season": "2026-2027",
+    "league": "Counties 2 Sussex",
+    "tracked_squad": "1st",
+    "date": "2026-12-05",
+    "teams": [
+        "Seaford",
+        "Brighton II"
+    ],
+    "score": [
+        51,
+        36
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/18868.png",
+        "https://images.englandrugby.com/club_images/3218.png"
+    ],
+    "players": [
+        {
+            "15": "John Paul Kwun",
+            "14": "Jake Davey",
+            "13": "Paul Burns",
+            "12": "Corey Digby-Clarke",
+            "11": "Bradley Tait",
+            "10": "Oscar Weisz",
+            "9": "Jason Dubas-Fisher",
+            "8": "Daniel Newby",
+            "7": "Paddy Powney",
+            "6": "Name withheld",
+            "5": "Jaydan Tallant",
+            "4": "Dominic Joy",
+            "3": "Daniel Blunt",
+            "2": "Felix Roberts",
+            "1": "Nathan Roberts",
+            "S1": "Charlie Guest",
+            "S2": "Laurie Weisz",
+            "S3": "Rhys Beale"
+        },
+        {
+            "15": "Ralph Harris",
+            "14": "Tom Foster",
+            "13": "Ibrahim Bangura",
+            "12": "Jonah Parker",
+            "11": "Dillon Stingemore",
+            "10": "Zak Ellenger",
+            "9": "Lucas Marsden",
+            "8": "Frederick Tilley",
+            "7": "Kameron Forward",
+            "6": "Andrew Rowlandson",
+            "5": "Theo Hidalgo de Quintana",
+            "4": "Oliver Gaston"
+        }
+    ]
+}

@@ -1,0 +1,56 @@
+{
+    "match_id": "1292394",
+    "season": "2026-2027",
+    "league": "Counties 2 Sussex",
+    "tracked_squad": "1st",
+    "date": "2026-12-05",
+    "teams": [
+        "Horsham II",
+        "Ditchling"
+    ],
+    "score": [
+        41,
+        34
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/10450.png",
+        "https://images.englandrugby.com/club_images/6541.png"
+    ],
+    "players": [
+        {
+            "15": "Connor Barnes",
+            "14": "Alexander Wadley",
+            "13": "Benjamin Marelli",
+            "12": "Harvey Brock",
+            "10": "Josiah Walker",
+            "9": "Chae Sakakini",
+            "8": "Hayden Brock",
+            "7": "Ben Murphy",
+            "5": "Thomas Higgs",
+            "4": "Bertie Holwell",
+            "3": "Michael Tredgett",
+            "2": "Joshua Hedger",
+            "1": "Robert Grant"
+        },
+        {
+            "15": "Nick Whitley-Jones",
+            "14": "Name withheld",
+            "13": "James Turner",
+            "12": "Sonny Smyth",
+            "11": "Takhy Ndiaye Marrero",
+            "10": "Ben Poulton",
+            "9": "Teddy Birkbeck",
+            "8": "Alex Hinchliffe",
+            "7": "Jarrell Bobo",
+            "6": "Luke Dobson",
+            "5": "billy jones",
+            "4": "Ollie Van Hoeken",
+            "3": "jenson Taylor",
+            "2": "Gordon Costick",
+            "1": "Sean Laroche",
+            "S1": "Charles Jones",
+            "S2": "Oscar Wiseman",
+            "S3": "Edwin Nower"
+        }
+    ]
+}

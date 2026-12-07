@@ -1,0 +1,61 @@
+{
+    "match_id": "1292398",
+    "season": "2026-2027",
+    "league": "Counties 2 Sussex",
+    "tracked_squad": "1st",
+    "date": "2026-12-05",
+    "teams": [
+        "Hove II",
+        "Burgess Hill"
+    ],
+    "score": [
+        12,
+        27
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/10504.png",
+        "https://images.englandrugby.com/club_images/3659.png"
+    ],
+    "players": [
+        {
+            "15": "Matthew Daniels",
+            "14": "Rhowan Braybrook",
+            "13": "Dylan Jones",
+            "12": "Toby Reed",
+            "11": "Tom Holborn",
+            "10": "josh Sloman",
+            "9": "Axl Wood",
+            "8": "Dylan Daniels",
+            "7": "Milad Nasab",
+            "6": "Ben Stephens",
+            "5": "Daniel Adams",
+            "4": "Name withheld",
+            "3": "Adrian Shergold",
+            "2": "Samuel Mainwaring",
+            "1": "Lennon Packwood",
+            "S1": "Jack Portman",
+            "S2": "Thibaut Julienne",
+            "S3": "Aaron Kildea"
+        },
+        {
+            "15": "Oliver Lewis",
+            "14": "Ollie Bennett",
+            "13": "Jarod Van blerk",
+            "12": "Vincenzo Dessena",
+            "11": "Ben Mclaren",
+            "10": "Toby Lewis",
+            "9": "Daniel Thewlis",
+            "8": "Daniel Stringer",
+            "7": "Charlie Temple",
+            "6": "Lewis Bedford",
+            "5": "Tom Betts",
+            "4": "Benjamin Dronfield",
+            "3": "Ben Tuvey",
+            "2": "Bailey Upton",
+            "1": "Kyle Tucker",
+            "S1": "Dylan Cheesmur",
+            "S2": "Oscar John",
+            "S3": "Charlie Smith"
+        }
+    ]
+}

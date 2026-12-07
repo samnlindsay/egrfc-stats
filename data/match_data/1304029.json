@@ -1,0 +1,59 @@
+{
+    "match_id": "1304029",
+    "season": "2026-2027",
+    "league": "Harvey's Brewery Counties 3 Sussex",
+    "tracked_squad": "2nd",
+    "date": "2026-12-05",
+    "teams": [
+        "Royals RFC",
+        "Horsham Barbarians"
+    ],
+    "score": [
+        40,
+        0
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/94051.png",
+        "https://images.englandrugby.com/club_images/10451.png"
+    ],
+    "players": [
+        {
+            "15": "Jenson Holmes",
+            "14": "George Burke",
+            "13": "Jake Dillon",
+            "12": "Hugo Reid",
+            "11": "Aidan Loane",
+            "10": "Oliver Treco",
+            "9": "Connor Welsh",
+            "8": "Cameron Queree",
+            "7": "Matthew Boyd",
+            "6": "Fraser George",
+            "5": "Brodie Sutton",
+            "4": "David Bailey",
+            "3": "Name withheld",
+            "2": "Patrick Crossley",
+            "1": "Tristan Burns",
+            "S1": "Jack Lowe",
+            "S2": "Joshua Aldwinckle",
+            "S3": "Jean-Jacques Le Bihan",
+            "S4": "Henry Frost"
+        },
+        {
+            "15": "Kieran Baker",
+            "14": "Thomas White",
+            "13": "Josh Beard",
+            "12": "Richard Henderson",
+            "8": "Cole Slabbert",
+            "7": "Matthew Heydari",
+            "6": "Max Elliott",
+            "5": "Benjamin Long",
+            "4": "Mark Bird",
+            "3": "Daniel Macklin",
+            "2": "Stephen Etherington",
+            "1": "Joseph Freeman",
+            "S1": "NICK WHITE",
+            "S2": "Adam Mccartney",
+            "S3": "Graham Miller"
+        }
+    ]
+}

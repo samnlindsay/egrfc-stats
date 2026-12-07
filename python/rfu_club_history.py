@@ -38,6 +38,9 @@ TEAMS_OF_INTEREST: dict[str, int] = {
     "Crowborough": 5917,
     "Crowborough II": 5919,
     "Ditchling": 6541,
+    "Ealing Trailfinders 1871": 26562,
+    "Ealing Trailfinders 1871 II": 26638,
+    "Ealing Men's 2nds": 7082,
     "East Grinstead": 7134,
     "East Grinstead II": 7136,
     "East Grinstead Women": 7139,
@@ -73,7 +76,7 @@ TEAMS_OF_INTEREST: dict[str, int] = {
     "Worthing III": 127674,
 }
 DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / "data" / "rfu_club_history"
-DASHBOARD_EXCLUDED_TEAM_IDS = {7139}
+DASHBOARD_EXCLUDED_TEAM_IDS = {7139, 26638, 26562, 7082}
 MATCH_URL = "https://www.englandrugby.com/fixtures-and-results/match-centre-community"
 PLACEHOLDERS = {"name withheld", "no lineup to show.", "no lineup to show"}
 PLAYER_COLUMNS = ["match_id", "player_name", "season", "date", "team_name", "team_id", "position"]

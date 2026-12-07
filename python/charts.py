@@ -4374,11 +4374,11 @@ LINEOUT_BREAKDOWN_CONFIG = {
     "play": {
         "field": "play",
         "field_label": "Play",
-        "sort": ["Hot", "Cold", "Flyby", "Lost"],
+        "sort": ["Hot", "Flyby", "Cold", "Lost"],
         "step": 90,
         "point_size": 75,
-        "scale": alt.Scale(domain=["Hot", "Cold", "Flyby", "Lost"], range=["white", "blue", "#b8b8b8", "#991515"]),
-        "stroke_scale": alt.Scale(domain=["Hot", "Cold", "Flyby", "Lost"], range=["black", "transparent", "transparent", "transparent"]),
+        "scale": alt.Scale(domain=["Hot", "Flyby", "Cold", "Lost"], range=["#991515", "#6f42c1", "blue", "#000000"]),
+        "stroke_scale": alt.Scale(domain=["Hot", "Flyby", "Cold", "Lost"], range=["transparent", "transparent", "transparent", "transparent"]),
     },
     "season": {
         "field": "season",
@@ -5009,7 +5009,7 @@ def lineout_trend_chart(db=None, df=None, breakdown="numbers", output_file=None,
             _lc_text_clr = {
                 "numbers": {"4": "#0a1a4a", "5": "#c8d4f5", "6": "#fce8e8", "7": "#fce8e8"},
                 "area": {"Front": "#fce8e8", "Middle": "#3d2000", "Back": "#d4f5d4"},
-                "play": {"Hot": "#555555", "Cold": "#ccd0ff", "Lost": "white"},
+                "play": {"Hot": "white", "Cold": "white", "Flyby": "white", "Lost": "white"},
             }
             text_clr_map = _lc_text_clr.get(breakdown_key, {})
             text_clr_expr = (

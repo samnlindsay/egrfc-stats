@@ -1770,8 +1770,10 @@
     .video-analysis-lineout-detail-table thead th:nth-child(2) { width: 2.8rem; }
     .video-analysis-lineout-detail-table thead th:nth-child(3) { width: 3.2rem; }
     .video-analysis-lineout-detail-table thead th:nth-child(4) { width: 4.4rem; }
-    .video-analysis-lineout-detail-table thead th:nth-child(5) { width: 4.4rem; }
-    .video-analysis-lineout-detail-table thead th:nth-child(6) { width: auto; }
+    .video-analysis-lineout-detail-table thead th:nth-child(5) { width: 3.8rem; }
+    .video-analysis-lineout-detail-table thead th:nth-child(6) { width: 4.4rem; }
+    .video-analysis-lineout-detail-table thead th:nth-child(7) { width: 4.4rem; }
+    .video-analysis-lineout-detail-table thead th:nth-child(8) { width: auto; }
 
     .full-profile-sections-grid {
         grid-template-columns: 1fr;

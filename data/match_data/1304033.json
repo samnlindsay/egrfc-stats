@@ -1,0 +1,61 @@
+{
+    "match_id": "1304033",
+    "season": "2026-2027",
+    "league": "Harvey's Brewery Counties 3 Sussex",
+    "tracked_squad": "2nd",
+    "date": "2026-12-05",
+    "teams": [
+        "Haywards Heath II",
+        "Crawley"
+    ],
+    "score": [
+        5,
+        36
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/9777.png",
+        "https://images.englandrugby.com/club_images/5807.png"
+    ],
+    "players": [
+        {
+            "15": "Harry Crosta",
+            "14": "Matthew Smith",
+            "13": "Max Drage",
+            "12": "Geoffrey Bridges",
+            "11": "Roscoe Atkins",
+            "10": "Christopher Neill",
+            "9": "Alexander Chard",
+            "8": "Josh Pope",
+            "7": "Jacob Bates",
+            "6": "Tiaan Coetzee",
+            "5": "Archie Francis",
+            "4": "Ellis Dubois",
+            "3": "Harrison Thomas Edwards",
+            "2": "Jack Bull",
+            "1": "Taylor Seymour",
+            "S1": "Henry Dickson",
+            "S2": "Karl Wicking",
+            "S3": "Jamie Diggle"
+        },
+        {
+            "15": "Patrick Dean",
+            "14": "Dilip Thayagaraja",
+            "13": "Kristian Dean",
+            "12": "Thomas Flack",
+            "11": "Kai Marshall",
+            "10": "Conor Kelly",
+            "9": "Stephen Wilson",
+            "8": "Joe Ball",
+            "7": "Mason Campbell",
+            "6": "Henry Nyinguro",
+            "5": "Bradley Davies",
+            "4": "Daniel Davis",
+            "3": "Nathan Cox",
+            "2": "Robert Higgins",
+            "1": "Joel Fisher",
+            "S1": "Harry Hickmet",
+            "S2": "Jozef Boczek",
+            "S3": "Callum Hankin"
+        }
+    ]
+}

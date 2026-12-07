@@ -87,7 +87,7 @@
             trendPath: 'data/charts/lineout_trend_play.json',
             emptyMessage: 'Play breakdown unavailable.',
             emptyTableMessage: 'No play breakdown rows match the current filters.',
-            sort: ['Hot', 'Cold', 'Flyby', 'Lost'],
+            sort: ['Hot', 'Flyby', 'Cold', 'Lost'],
             attemptsOnly: true,
         },
         {
@@ -652,7 +652,7 @@
     const BREAKDOWN_BADGE_COLORS = {
         numbers: { '4': { bg: 'var(--accent-color)', fg: 'var(--primary-color)' }, '5': { bg: 'var(--primary-color)', fg: '#fff' }, '6': { bg: '#994C4C', fg: '#fff' }, '7': { bg: 'var(--red-color)', fg: '#fff' } },
         area: { 'Front': { bg: 'var(--red-color)', fg: '#fff' }, 'Middle': { bg: 'var(--amber-color)', fg: 'var(--primary-color)' }, 'Back': { bg: 'var(--green-color)', fg: '#fff' } },
-        play: { 'Hot': { bg: '#fff', fg: '#000', border: true }, 'Cold': { bg: 'blue', fg: '#fff' }, 'Lost': { bg: 'var(--red-color)', fg: '#fff' } },
+        play: { 'Hot': { bg: 'var(--red-color)', fg: '#fff' }, 'Cold': { bg: 'blue', fg: '#fff' }, 'Flyby': { bg: '#6f42c1', fg: '#fff' }, 'Lost': { bg: '#000', fg: '#fff' } },
     };
 
     function renderBreakdownValueCell(spec, row) {

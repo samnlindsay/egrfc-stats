@@ -1131,6 +1131,11 @@ function buildLineoutDetailRows(gameId) {
     return rows.map((row, idx) => {
         const won = row?.won === true || row?.won === 1 || String(row?.won || '').toLowerCase() === 'true';
         const rowClass = won ? 'video-analysis-lineout-row--won' : 'video-analysis-lineout-row--lost';
+        const flyby = row?.flyby === true || row?.flyby === 1 || String(row?.flyby || '').toLowerCase() === 'true';
+        const drive = row?.drive === true || row?.drive === 1 || String(row?.drive || '').toLowerCase() === 'true';
+        const crusaders = row?.crusaders === true || row?.crusaders === 1 || String(row?.crusaders || '').toLowerCase() === 'true';
+        const playValue = !won ? '' : flyby ? 'Flyby' : drive || crusaders ? 'Cold' : 'Hot';
+        const playClass = playValue ? `video-analysis-lineout-play--${playValue.toLowerCase()}` : '';
         const numbersValue = lineoutDetailValue(row?.numbers);
         const setupValue = lineoutDetailValue(row?.setup);
         const callRaw = lineoutDetailValue(row?.call);
@@ -1146,6 +1151,7 @@ function buildLineoutDetailRows(gameId) {
                 <td class="video-analysis-lineout-numbers"><span class="video-analysis-lineout-numbers-pill ${numbersClass(numbersValue)}">${escapeHtml(numbersLabel(numbersValue))}</span></td>
                 <td class="video-analysis-lineout-setup">${escapeHtml(setupValue)}</td>
                 <td class="video-analysis-lineout-call ${isBangCall ? 'video-analysis-lineout-call--bang' : ''}">${escapeHtml(callValue)}</td>
+                <td class="video-analysis-lineout-play ${playClass}">${playValue}</td>
                 <td class="video-analysis-lineout-thrower">${playerShortNameLinkHtml(row?.thrower)}</td>
                 <td class="video-analysis-lineout-jumper">${playerShortNameLinkHtml(row?.jumper)}</td>
                 <td class="video-analysis-lineout-notes ${notesRaw ? '' : 'video-analysis-lineout-notes--placeholder'}">${notesHtml}</td>
@@ -1260,13 +1266,14 @@ function renderVideoAnalysisSection(row) {
                         <table class="table video-analysis-lineout-detail-table align-middle">
                             <thead>
                             <tr class="video-analysis-lineout-detail-title-row">
-                                <th scope="col" colspan="7">Lineout Detail</th>
+                                <th scope="col" colspan="8">Lineout Detail</th>
                             </tr>
                             <tr>
                                 <th scope="col"></th>
                                 <th scope="col">Numbers</th>
                                 <th scope="col">Setup</th>
                                 <th scope="col">Call</th>
+                                <th scope="col">Play</th>
                                 <th scope="col">Thrower</th>
                                 <th scope="col">Jumper</th>
                                 <th scope="col">Notes</th>

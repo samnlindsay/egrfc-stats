@@ -1,0 +1,59 @@
+{
+    "match_id": "1292397",
+    "season": "2026-2027",
+    "league": "Counties 2 Sussex",
+    "tracked_squad": "1st",
+    "date": "2026-12-05",
+    "teams": [
+        "East Grinstead",
+        "Lewes"
+    ],
+    "score": [
+        33,
+        3
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/7134.png",
+        "https://images.englandrugby.com/club_images/12206.png"
+    ],
+    "players": [
+        {
+            "15": "Alistair Moffatt",
+            "14": "William Roberts",
+            "13": "James Randall",
+            "12": "Tom Mooney",
+            "11": "James Bull",
+            "10": "Luke Maker",
+            "9": "Noah Roberts",
+            "8": "Daniel Harding",
+            "7": "Rory evans",
+            "6": "Josh Weaver",
+            "5": "Samuel Lindsay-Mccall",
+            "4": "Oscar Staples",
+            "3": "Guy Collins",
+            "2": "Benjamin Tottman",
+            "1": "Joshua Brimecombe",
+            "S1": "Mark Oliver",
+            "S2": "Owen Peel"
+        },
+        {
+            "15": "Thomas Roy",
+            "14": "Harry Rees",
+            "13": "Rafferty Green",
+            "12": "Elliott Mills",
+            "11": "Oskar Strasman",
+            "10": "Jack Soltermann",
+            "9": "Name withheld",
+            "8": "Louis Medhurst",
+            "7": "Toby Duncan",
+            "6": "Benjamin Bishop",
+            "5": "Fearghus Gage",
+            "4": "Jack Bradford",
+            "3": "Archie Rayner",
+            "2": "Benjamin Simmonds",
+            "1": "Ian Thomas",
+            "S1": "Thomas Petty",
+            "S2": "Stephen Bowie"
+        }
+    ]
+}

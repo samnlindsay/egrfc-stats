@@ -1,0 +1,58 @@
+{
+    "match_id": "1304032",
+    "season": "2026-2027",
+    "league": "Harvey's Brewery Counties 3 Sussex",
+    "tracked_squad": "2nd",
+    "date": "2026-12-05",
+    "teams": [
+        "East Grinstead II",
+        "Uckfield"
+    ],
+    "score": [
+        31,
+        26
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/7136.png",
+        "https://images.englandrugby.com/club_images/23445.png"
+    ],
+    "players": [
+        {
+            "15": "Benjamin Green",
+            "14": "Thomas Saunders",
+            "13": "Jude Lavender",
+            "12": "Thomas Byron",
+            "10": "Henry Weller",
+            "9": "Ryland Thomas",
+            "8": "Alfie Fuller",
+            "7": "Gregory Brack",
+            "6": "Name withheld",
+            "5": "Peter Morley",
+            "4": "Dylan Hammocks",
+            "3": "George Beet",
+            "2": "George Naylor",
+            "1": "Frankie Harris",
+            "S1": "Thomas Halligey",
+            "S2": "Reggie Harris",
+            "S3": "Adam Young"
+        },
+        {
+            "15": "James Edwards",
+            "14": "Oisin Mcwalter",
+            "13": "Ryan Bate",
+            "12": "Finnley Harman",
+            "11": "Jordan Heir",
+            "10": "Martin Reeves",
+            "9": "Thomas Booth",
+            "8": "David Williams",
+            "7": "Adam Palmer",
+            "6": "James Crisp",
+            "5": "Stephen Hartfield",
+            "4": "Charles Rumary",
+            "3": "Matthew Pratt",
+            "2": "Matthew Longhurst",
+            "1": "Colin Bradley",
+            "S1": "Tom Messmer"
+        }
+    ]
+}

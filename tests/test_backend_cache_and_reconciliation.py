@@ -832,7 +832,9 @@ class BackendCacheAndReconciliationTests(unittest.TestCase):
                 "Won",
                 "Notes",
             ],
-            ["", "1", "1st", "2025-09-20", "Haywards Heath", "7", "Spread", "C1", "", "x", "", "", "x", "", "", "", "Hooker A", "Jumper A", "Y", "Clean take"],
+            ["", "1", "1st", "2025-09-20", "Haywards Heath", "7", "Spread", "C1", "", "x", "", "", "x", "", "", "2", "Hooker A", "Jumper A", "Y", "Clean take"],
+            ["", "1", "1st", "2025-09-27", "Hove", "7", "Spread", "C1", "", "x", "", "", "", "", "", "1", "Hooker B", "Jumper B", "Y", "Flyby code 1"],
+            ["", "1", "1st", "2025-10-04", "Lewes", "7", "Spread", "C1", "", "x", "", "", "", "", "", "x", "Hooker C", "Jumper C", "Y", "Flyby marker"],
         ]
 
         spreadsheet = Mock()
@@ -845,12 +847,13 @@ class BackendCacheAndReconciliationTests(unittest.TestCase):
 
         result = extractor.extract_lineouts_data()
 
-        self.assertEqual(len(result), 1)
+        self.assertEqual(len(result), 3)
         self.assertEqual(result.iloc[0]["setup"], "Spread")
         self.assertEqual(result.iloc[0]["call"], "C1")
         self.assertEqual(result.iloc[0]["hooker"], "Hooker A")
         self.assertEqual(result.iloc[0]["jumper"], "Jumper A")
         self.assertTrue(bool(result.iloc[0]["drive"]))
+        self.assertTrue(result["flyby"].all())
         self.assertTrue(bool(result.iloc[0]["won"]))
 
     def test_extract_lineouts_data_fallback_layout_uses_shifted_setup_columns(self):
