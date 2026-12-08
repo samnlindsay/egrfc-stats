@@ -57,6 +57,29 @@ PITCHERO_TO_GOOGLE_CANONICAL_NAMES = {
     "Olivier Hodge": "Oli Hodge",
     "Oliver Hodge": "Oli Hodge",
     "Benjamin Green": "Ben Green",
+    "Benjamin Tottman": "Ben Tottman",
+    "Aaronn Boczek": "Aaron Boczek",
+    "Samuel Spriddell": "Sam Spriddell",
+    "S Lindsay": "Sam Lindsay-McCall",
+    "Benjamin Saunders": "Ben Saunders",
+    "David Bridges": "Dave Bridges",
+    "Oliver Billin": "Oli Billin",
+    "Benjamin Beard": "Ben Beard",
+    "E O'Donoghue": "Eoin O'Donoghue",
+    "E O\u2019Donoghue": "Eoin O'Donoghue",
+    "E O\u00e2\u0080\u0099Donoghue": "Eoin O'Donoghue",
+    "Christopher May-Miller": "Chris May-Miller",
+    "D Arnold": "Dan Arnold",
+    "J Skipworth": "Jack Skipworth",
+    "William Roberts": "Will Roberts",
+    "M Brooke": "Matt Brooke",
+    "Samuel Musgrave": "Sam Musgrave",
+    "Alexander Jackson": "Alex Jackson",
+    "B Gray": "Ben Gray",
+    "Charles Pullen": "Charlie Pullen",
+    "Daniel Billin": "Dan Billin",
+    "H Weller": "Henry Weller",
+    "R Thomas": "Ryland Thomas",
     "Titch Mitchell": "James Mitchell",
     "Benjamin Slingsby": "Ben Slingsby",
     "Daniel Poulton": "Dan Poulton",
@@ -247,6 +270,7 @@ EXPORT_TABLE_NAMES = [
 ]
 
 EXPORT_VIEW_NAMES = [
+    "v_tries_by_position",
     "v_season_results",
     "v_rfu_team_games",
     "v_rfu_squad_size",
@@ -988,6 +1012,7 @@ class BackendDatabase:
         self.con.execute("DROP VIEW IF EXISTS v_season_player_appearances_reconciled")
         self.con.execute("DROP VIEW IF EXISTS v_pitchero_appearance_mismatches")
         self.con.execute("DROP VIEW IF EXISTS v_red_zone")
+        self.con.execute("DROP VIEW IF EXISTS v_tries_by_position")
         self.con.execute("DROP VIEW IF EXISTS v_lineout_summary")
         self.con.execute("DROP VIEW IF EXISTS v_set_piece_summary")
         self.con.execute("DROP VIEW IF EXISTS v_season_results")
@@ -1975,6 +2000,7 @@ class BackendDatabase:
         self._insert("player_profiles_canonical", player_profiles_canonical)
 
     def create_views(self) -> None:
+        self.create_tries_by_position_view()
         self.con.execute(
             """
             CREATE VIEW v_season_results AS
@@ -2197,6 +2223,68 @@ class BackendDatabase:
                 SUM(CASE WHEN lineup_available THEN 1 ELSE 0 END) AS games_with_lineups
             FROM v_rfu_team_games
             GROUP BY season, league, squad, team
+            """
+        )
+
+    def create_tries_by_position_view(self) -> None:
+        """Join canonical match scorers to their selected position, retaining gaps."""
+        aliases = ", ".join(
+            "('" + source.replace("'", "''") + "', '" + target.replace("'", "''") + "')"
+            for source, target in sorted(PITCHERO_TO_GOOGLE_CANONICAL_NAMES.items())
+        )
+        self.con.execute(
+            f"""
+            CREATE OR REPLACE VIEW v_tries_by_position AS
+            WITH aliases(raw_name, canonical_name) AS (VALUES {aliases}),
+            match_scorers AS (
+                SELECT *,
+                    UNNEST(map_entries(CAST(
+                        COALESCE(NULLIF(TRIM(tries_scorers), ''), '{{}}')::JSON
+                        AS MAP(VARCHAR, INTEGER)
+                    ))) AS scorer
+                FROM games
+            ), canonical_appearances AS (
+                SELECT a.*, COALESCE(n.canonical_name, TRIM(a.player)) AS canonical_player
+                FROM player_appearances a
+                LEFT JOIN aliases n ON n.raw_name = TRIM(a.player)
+                WHERE NOT COALESCE(a.is_backfill, FALSE)
+            ), unique_appearances AS (
+                SELECT * FROM canonical_appearances
+                QUALIFY COUNT(*) OVER (PARTITION BY game_id, canonical_player) = 1
+            ), usual_units AS (
+                SELECT canonical_player AS player,
+                    CASE WHEN COUNT(*) FILTER (WHERE number BETWEEN 9 AND 15)
+                                   > COUNT(*) FILTER (WHERE number BETWEEN 1 AND 8)
+                         THEN 'Backs' ELSE 'Forwards' END AS usual_unit
+                FROM canonical_appearances
+                WHERE number BETWEEN 1 AND 15
+                GROUP BY canonical_player
+            )
+            SELECT g.game_id, g.date, g.season, g.squad, g.game_type,
+                g.scorer.key AS player, g.scorer.value AS tries,
+                a.player AS matched_player,
+                a.number AS starting_number,
+                CASE WHEN a.number BETWEEN 1 AND 15 THEN a.position
+                     WHEN a.number > 15 THEN 'Bench' ELSE 'Unknown' END AS position,
+                CASE WHEN a.number BETWEEN 1 AND 3 THEN 'Front Row'
+                     WHEN a.number BETWEEN 4 AND 5 THEN 'Second Row'
+                     WHEN a.number BETWEEN 6 AND 8 THEN 'Back Row'
+                     WHEN a.number BETWEEN 9 AND 10 THEN 'Half Backs'
+                     WHEN a.number BETWEEN 12 AND 13 THEN 'Centres'
+                     WHEN a.number IN (11, 14, 15) THEN 'Back Three'
+                     WHEN a.number > 15 THEN 'Bench'
+                     ELSE 'Unknown' END AS position_group,
+                CASE WHEN a.number BETWEEN 1 AND 8 THEN 'Forwards'
+                     WHEN a.number BETWEEN 9 AND 15 THEN 'Backs'
+                     WHEN a.number > 15 THEN COALESCE(u.usual_unit, 'Forwards')
+                     ELSE 'Unknown' END AS unit
+            FROM match_scorers g
+            LEFT JOIN aliases n ON n.raw_name = TRIM(g.scorer.key)
+            LEFT JOIN unique_appearances a
+                ON a.game_id = g.game_id
+                   AND a.canonical_player = COALESCE(n.canonical_name, TRIM(g.scorer.key))
+            LEFT JOIN usual_units u ON u.player = a.canonical_player
+            WHERE g.scorer.value > 0
             """
         )
 

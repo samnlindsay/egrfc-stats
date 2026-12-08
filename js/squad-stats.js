@@ -150,7 +150,7 @@ function buildSquadStatsDataFromThresholds(rows, gameTypeMode) {
 
 async function loadSquadStatsPage() {
     try {
-        await loadSquadStatsCanonicalData();
+        await Promise.all([loadSquadStatsCanonicalData(), loadSquadTriesData()]);
         initialiseSquadStatsControlsOnce();
         renderSquadStatsPage();
     } catch (err) {
@@ -899,6 +899,7 @@ function renderLeagueHistoryChart() {
 }
 
 function renderSquadStatsCharts(selectedSeasonScoped, selectedSeasonValue, minimumAppearances, selectedUnit, trendViewMode, gameTypeMode) {
+    renderSquadTriesSection(selectedSeasonValue, gameTypeMode);
     const currentSeason = getCurrentSeasonLabel();
     renderSquadSizeTrendChart(currentSeason, minimumAppearances, selectedUnit, trendViewMode);
     renderSquadContinuityTrendChart(currentSeason, selectedUnit);
