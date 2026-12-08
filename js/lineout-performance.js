@@ -261,7 +261,7 @@
         }
 
         if (!spec.params.some((param) => param && param.name === SECTION_HIGHLIGHT_SIGNAL)) {
-            spec.params.push({ name: SECTION_HIGHLIGHT_SIGNAL, value: null });
+            spec.params.push({ name: SECTION_HIGHLIGHT_SIGNAL, value: [] });
         }
 
         if (spec.encoding && typeof spec.encoding === 'object') {
@@ -283,17 +283,23 @@
                 existingFallback = existingOpacity;
             }
 
+            const selectionCondition = existingConditions.find((condition) => condition.param);
+            const otherConditions = existingConditions.filter((condition) => !condition.param);
+            if (selectionCondition && typeof selectionCondition.value !== 'undefined') {
+                existingFallback = selectionCondition.value;
+            }
+
             spec.encoding.opacity = {
                 condition: [
                     {
-                        test: `isValid(${SECTION_HIGHLIGHT_SIGNAL}) && datum["${linkField}"] === ${SECTION_HIGHLIGHT_SIGNAL}`,
+                        test: `length(${SECTION_HIGHLIGHT_SIGNAL}) > 0 && indexof(${SECTION_HIGHLIGHT_SIGNAL}, toString(datum["${linkField}"])) >= 0`,
                         value: 1,
                     },
                     {
-                        test: `isValid(${SECTION_HIGHLIGHT_SIGNAL})`,
+                        test: `length(${SECTION_HIGHLIGHT_SIGNAL}) > 0`,
                         value: 0.2,
                     },
-                    ...existingConditions,
+                    ...otherConditions,
                 ],
                 value: existingFallback,
             };
@@ -327,12 +333,16 @@
         const linkField = group.linkField;
         const groupViews = group.viewIds.map((id) => views.get(id)).filter(Boolean);
         if (!groupViews.length) return;
+        const selectedValues = new Set();
 
-        const applyHighlight = (value) => {
+        const applyHighlight = () => {
+            const values = Array.from(selectedValues);
             groupViews.forEach((chartView) => {
                 try {
-                    chartView.signal(SECTION_HIGHLIGHT_SIGNAL, value == null ? null : String(value));
-                    chartView.runAsync();
+                    chartView.signal(SECTION_HIGHLIGHT_SIGNAL, values);
+                    chartView.runAsync().catch((error) => {
+                        console.warn('Unable to update section highlight signal:', error);
+                    });
                 } catch (error) {
                     console.warn('Unable to update section highlight signal:', error);
                 }
@@ -344,11 +354,20 @@
             chartView.__lineoutSectionLinkBound = true;
 
             chartView.addEventListener('click', (_event, item) => {
-                applyHighlight(getDatumLinkValue(item, linkField, spec.field));
+                const value = getDatumLinkValue(item, linkField, spec.field);
+                if (value === null) {
+                    selectedValues.clear();
+                } else if (selectedValues.has(value)) {
+                    selectedValues.delete(value);
+                } else {
+                    selectedValues.add(value);
+                }
+                applyHighlight();
             });
 
             chartView.addEventListener('dblclick', () => {
-                applyHighlight(null);
+                selectedValues.clear();
+                applyHighlight();
             });
         });
     }
