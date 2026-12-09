@@ -19,13 +19,17 @@ The [player profile](player-profile.html) also offers browser-generated PDFs.
 
 ## Setup
 
-Use Python 3.10 or newer for all four workflows, from the repository root:
+Use Python 3.10 or newer for all four workflows; Python 3.12 is a suitable
+choice. From the repository root, create and use the single `.venv`:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
 ```
+
+For interactive notebooks, also run `python -m pip install ipykernel` and select
+`.venv` as the notebook kernel. Notebooks are not required to generate reports.
 
 The main data update requires the service-account credentials at
 `python/client_secret.json` and access to the club's Google Sheets. In-game
