@@ -1,13 +1,21 @@
 """Offline checks for the observed in-game workbook layouts and read-only access."""
 
-from io import BytesIO
+from io import BytesIO, StringIO
+from contextlib import redirect_stdout
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
 import unittest
 from typing import Any, Dict
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from openpyxl import Workbook
+from pypdf import PdfReader, PdfWriter
+from requests import HTTPError
 
-from python.in_game_stats import InGameStatsSource, XLSX_MIME_TYPE, parse_workbook
+from python.in_game_stats import InGameStatsSource, GOOGLE_SHEETS_MIME_TYPE, XLSX_MIME_TYPE, fetch_report_snapshot, load_report_registry, load_report_snapshot, main, parse_workbook, report_output_directory, resolve_report_fixture, select_registered_report, validate_report_snapshot
+from python.in_game_stats_pdf import browser_executable, combine_registered_reports, export_dashboard_pdf
 
 
 def sample_snapshot() -> Dict[str, Any]:
@@ -39,6 +47,200 @@ def sample_snapshot() -> Dict[str, Any]:
 
 class InGameStatsTests(unittest.TestCase):
     """Keep source distinctions and fail explicitly when the layout is invalid."""
+
+    def test_dashboard_pdf_uses_print_layout(self) -> None:
+        """Print the generated HTML in landscape with background colours."""
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            html = root / "notebook" / "match.html"
+            html.parent.mkdir()
+            html.write_text("<html></html>", encoding="utf-8")
+            output = root / "match.pdf"
+            playwright = Mock()
+            browser = playwright.chromium.launch.return_value
+            page = browser.new_page.return_value
+            with patch("python.in_game_stats_pdf.sync_playwright") as manager, \
+                    patch("python.in_game_stats_pdf.browser_executable", return_value="/browser"):
+                manager.return_value.__enter__.return_value = playwright
+                self.assertEqual(export_dashboard_pdf(html, output), output.resolve())
+            page.goto.assert_called_once_with(html.resolve().as_uri(), wait_until="load")
+            page.emulate_media.assert_called_once_with(media="print")
+            self.assertEqual(page.pdf.call_args.kwargs["path"], str(output.resolve()))
+            self.assertTrue(page.pdf.call_args.kwargs["print_background"])
+            self.assertEqual(page.pdf.call_args.kwargs["width"], "1600px")
+            self.assertEqual(page.pdf.call_args.kwargs["height"], "900px")
+            browser.close.assert_called_once()
+
+    def test_dashboard_pdf_finds_browser_override(self) -> None:
+        """Allow CHROME_BIN to select an installed Chromium-based browser."""
+        with TemporaryDirectory() as directory:
+            browser = Path(directory) / "browser"
+            browser.touch()
+            with patch.dict("os.environ", {"CHROME_BIN": str(browser)}):
+                self.assertEqual(browser_executable("/nonexistent"), str(browser))
+
+    def test_combine_registered_pdfs_in_match_order(self) -> None:
+        """Combine existing pages chronologically and disclose missing reports."""
+        games = [
+            {"game_id": "game_later", "date": "2026-12-05", "squad": "1st", "opposition": "Lewes", "home_away": "H", "score_for": 33, "score_against": 3},
+            {"game_id": "game_earlier", "date": "2026-10-17", "squad": "1st", "opposition": "Horsham", "home_away": "A", "score_for": 60, "score_against": 33},
+            {"game_id": "game_missing", "date": "2026-12-12", "squad": "1st", "opposition": "Test", "home_away": "H", "score_for": 10, "score_against": 5},
+        ]
+        reports = {str(index): {"date": game["date"], "squad": game["squad"]} for index, game in enumerate(games)}
+        reports["unresolved"] = {"date": "2030-01-01", "squad": "2nd"}
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for game, width in [("game_earlier", 300), ("game_later", 600)]:
+                path = root / game / f"{game}.pdf"
+                path.parent.mkdir()
+                writer = PdfWriter()
+                writer.add_blank_page(width=width, height=200)
+                with path.open("wb") as stream:
+                    writer.write(stream)
+                writer.close()
+            output, included, missing = combine_registered_reports(reports, games, root)
+            self.assertEqual(included, ["game_earlier", "game_later"])
+            self.assertEqual(missing[0], "game_missing")
+            self.assertIn("2030-01-01", missing[1])
+            self.assertEqual([int(page.mediabox.width) for page in PdfReader(output).pages], [300, 600])
+            self.assertTrue((root / "game_earlier" / "game_earlier.pdf").is_file())
+            with self.assertRaises(FileNotFoundError):
+                combine_registered_reports({"missing": reports["2"]}, games, root)
+
+    def test_report_registry_validation(self) -> None:
+        """Bind each source to one fixture and a safe output directory."""
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "reports.json"
+            reports = [{"file_id": "file_1", "date": "2026-10-17", "squad": "1st"}]
+            path.write_text(json.dumps({"reports": reports}), encoding="utf-8")
+            self.assertEqual(load_report_registry(path), {"file_1": reports[0]})
+            self.assertEqual(report_output_directory("2026-10-17_1st_Horsham", Path(directory)), Path(directory) / "2026-10-17_1st_Horsham")
+            with self.assertRaises(ValueError):
+                report_output_directory("../other", Path(directory))
+            reports.append({"file_id": "file_1", "date": "2026-10-17", "squad": "2nd"})
+            path.write_text(json.dumps({"reports": reports}), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Duplicate"):
+                load_report_registry(path)
+
+    def test_select_registered_report_by_game_id(self) -> None:
+        """Select reports by canonical game without exposing the source ID."""
+        games = [{"game_id": "2026-10-17_1st_Horsham", "date": "2026-10-17", "squad": "1st", "opposition": "Horsham", "home_away": "A", "score_for": 60, "score_against": 33}]
+        entry = {"file_id": "file_1", "date": "2026-10-17", "squad": "1st"}
+        selection = select_registered_report({"file_1": entry}, games, "2026-10-17_1st_Horsham")
+        self.assertEqual(selection["report"]["file_id"], "file_1")
+        self.assertEqual(selection["match"]["game_id"], "2026-10-17_1st_Horsham")
+        with self.assertRaisesRegex(ValueError, "found 2"):
+            select_registered_report({"file_1": entry, "file_2": {**entry, "file_id": "file_2"}}, games, "2026-10-17_1st_Horsham")
+        with self.assertRaises(ValueError):
+            select_registered_report({"file_1": entry}, games, "file_1")
+
+    def test_cli_match_selectors_use_game_named_output(self) -> None:
+        """Both CLI selector styles pass a game-named directory to the fetcher."""
+        game_id = "2026-10-17_1st_Horsham"
+        entry = {"file_id": "file_1", "game_id": game_id}
+        parsed = {"summary": [{}], "possession": [{}], "events": [{}], "warnings": []}
+        for arguments in (["--report", game_id], ["--date", "2026-10-17", "--squad", "1st"]):
+            with self.subTest(arguments=arguments), patch.object(sys, "argv", ["in_game_stats", *arguments]), \
+                    patch("python.in_game_stats.load_report_registry", return_value={"file_1": entry}), \
+                    patch.object(Path, "read_text", return_value="[]"), \
+                    patch("python.in_game_stats.resolve_report_fixture", return_value={"game_id": game_id}), \
+                    patch("python.in_game_stats.select_registered_report", return_value={"report": entry, "match": {}}) as select, \
+                    patch("python.in_game_stats.InGameStatsSource"), \
+                    patch("python.in_game_stats.fetch_report_snapshot", return_value=parsed) as fetch, \
+                    redirect_stdout(StringIO()):
+                main()
+                self.assertEqual(select.call_args.args[2], game_id)
+                self.assertEqual(fetch.call_args.args[1].name, game_id)
+
+    def test_match_ambiguity_can_be_resolved_with_both_fields(self) -> None:
+        """Require both squad and opposition when either alone is ambiguous."""
+        games = [
+            {"game_id": "one", "date": "2026-10-17", "squad": "1st", "opposition": "Horsham II", "opposition_club": "Horsham", "home_away": "A", "score_for": 60, "score_against": 33},
+            {"game_id": "two", "date": "2026-10-17", "squad": "2nd", "opposition": "Horsham III", "opposition_club": "Horsham", "home_away": "H", "score_for": 12, "score_against": 7},
+        ]
+        with self.assertRaisesRegex(ValueError, "found 2"):
+            resolve_report_fixture({"date": "2026-10-17", "opposition": "Horsham"}, games)
+        self.assertEqual(resolve_report_fixture({"date": "2026-10-17", "opposition": "Horsham", "squad": "1st"}, games)["game_id"], "one")
+        self.assertEqual(resolve_report_fixture({"date": "2026-10-17", "opposition": "horsham iii"}, games)["game_id"], "two")
+
+    def test_resolve_fixture_home_and_away(self) -> None:
+        """Derive title and date from the canonical match, respecting venue."""
+        fixture = {"game_id": "fixture", "date": "2026-10-17", "squad": "1st", "opposition": "Horsham II", "opposition_club": "Horsham", "home_away": "A", "score_for": 60, "score_against": 33}
+        report = {"date": "2026-10-17", "squad": "1st"}
+        self.assertEqual(resolve_report_fixture(report, [fixture])["title"], "Horsham 33 - 60 East Grinstead")
+        fixture["home_away"] = "H"
+        result = resolve_report_fixture({"date": "2026-10-17", "opposition": "horsham ii"}, [fixture])
+        self.assertEqual(result["title"], "East Grinstead 60 - 33 Horsham")
+        self.assertEqual(result["date"], "17/10/2026")
+        with self.assertRaises(ValueError):
+            resolve_report_fixture({"date": "2026-10-18", "squad": "1st"}, [fixture])
+        with self.assertRaisesRegex(ValueError, "found 2"):
+            resolve_report_fixture(report, [fixture, {**fixture, "game_id": "fixture-2"}])
+
+    def test_report_snapshot_identity(self) -> None:
+        """Refuse to mix a registered fixture with another source or opponent."""
+        parsed = parse_workbook(sample_snapshot(), game_id="fixture")
+        report = {"game_id": "fixture", "file_id": "test-file"}
+        validate_report_snapshot(parsed, report)
+        for field, value in [("game_id", "wrong"), ("file_id", "wrong")]:
+            with self.assertRaises(ValueError):
+                validate_report_snapshot(parsed, {**report, field: value})
+
+    def test_registered_fetch_checks_source_before_writing(self) -> None:
+        """Persist a linked snapshot only after its Drive file ID is verified."""
+        source = Mock()
+        source.read_workbook.return_value = sample_snapshot()
+        report = {"game_id": "fixture", "file_id": "test-file"}
+        with TemporaryDirectory() as directory:
+            output_dir = Path(directory) / "report"
+            result = fetch_report_snapshot(report, output_dir, source)
+            self.assertEqual(result["summary"][0]["game_id"], "fixture")
+            self.assertEqual(json.loads((output_dir / "in_game_stats.json").read_text())["source"]["id"], "test-file")
+            with self.assertRaises(ValueError):
+                fetch_report_snapshot({**report, "file_id": "wrong"}, Path(directory) / "wrong", source)
+            self.assertFalse((Path(directory) / "wrong").exists())
+
+    def test_reuse_verified_legacy_snapshot_without_overwriting(self) -> None:
+        """Copy only a matching cached snapshot into the game-ID directory."""
+        report = {"game_id": "2026-10-17_1st_Horsham", "file_id": "test-file"}
+        parsed = parse_workbook(sample_snapshot(), game_id=report["game_id"])
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            old_path = root / "test-file" / "in_game_stats.json"
+            old_path.parent.mkdir()
+            old_path.write_text(json.dumps(parsed), encoding="utf-8")
+            new_dir = report_output_directory(report["game_id"], root)
+            self.assertEqual(load_report_snapshot(report, new_dir, root), parsed)
+            self.assertEqual(json.loads((new_dir / "in_game_stats.json").read_text()), parsed)
+            self.assertTrue(old_path.exists())
+            with self.assertRaises(ValueError):
+                load_report_snapshot({**report, "game_id": "wrong"}, root / "wrong", root)
+            self.assertFalse((root / "wrong").exists())
+
+    def test_native_sheet_is_exported_read_only(self) -> None:
+        """Export native Google Sheets as XLSX using read-only Drive requests."""
+        workbook = Workbook()
+        workbook.active.append(["Name", "EG"])
+        content = BytesIO()
+        workbook.save(content)
+        workbook.close()
+        session = Mock()
+        metadata = Mock()
+        metadata.json.return_value = {"id": "file", "mimeType": GOOGLE_SHEETS_MIME_TYPE, "capabilities": {"canDownload": True}}
+        session.get.side_effect = [metadata, Mock(content=content.getvalue())]
+        snapshot = InGameStatsSource(file_id="file", session=session).read_workbook()
+        self.assertEqual(snapshot["worksheets"][0]["rows"][0], ["Name", "EG"])
+        self.assertTrue(session.get.call_args.args[0].endswith("/file/export"))
+        self.assertEqual(session.get.call_args.kwargs["params"], {"mimeType": XLSX_MIME_TYPE})
+
+    def test_inaccessible_sheet_explains_sharing(self) -> None:
+        """Explain Drive's 404 response without hiding other HTTP failures."""
+        response = Mock(status_code=404)
+        response.raise_for_status.side_effect = HTTPError("Not found")
+        session = Mock()
+        session.get.return_value = response
+        with self.assertRaisesRegex(PermissionError, "share it.*Viewer"):
+            InGameStatsSource(file_id="missing", session=session).metadata()
 
     def test_summary_parent_metrics_periods_totals_and_zero(self) -> None:
         """Keep subrows linked to metrics and totals distinct from team records."""
