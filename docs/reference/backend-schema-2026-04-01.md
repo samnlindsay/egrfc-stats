@@ -1,6 +1,7 @@
 # Backend Schema Reference
 
-Generated from data/egrfc_backend.duckdb on 2026-04-01.
+Historical snapshot generated from data/egrfc_backend.duckdb on 2026-04-01.
+Inspect the current database or [backend contract](backend.md) for current schema.
 
 This document includes every base table with full column schema, plus a description and usage note.
 

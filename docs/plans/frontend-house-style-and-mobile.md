@@ -1,5 +1,8 @@
 # EGRFC Frontend House Style and Mobile-Fit Plan
 
+This is a planning document, not a description of every current page. For
+current shared conventions see [AGENTS.md](../../AGENTS.md).
+
 ## Purpose
 This document is the implementation baseline for frontend consistency and mobile usability improvements across HTML, CSS, and JS in the EGRFC stats site.
 
@@ -465,7 +468,7 @@ Use this table while implementing:
 ## Fresh Conversation Kickoff Prompt
 Use this prompt to start a new implementation conversation:
 
-"Implement the plan in FRONTEND_HOUSE_STYLE_AND_MOBILE_PLAN.md in phased commits. Prioritize mobile fit so charts/tables do not horizontally scroll on small screens, except explicitly exempted wide-density views like Team Sheets. Start with shared CSS foundations and header/filter normalization, then perform chart/table mobile-fit passes with a QA matrix. Keep brand tokens and current visual language, reduce inline styles and !important usage, and centralize duplicated JS helper logic."
+"Implement the plan in docs/plans/frontend-house-style-and-mobile.md in phased commits. Prioritize mobile fit so charts/tables do not horizontally scroll on small screens, except explicitly exempted wide-density views like Team Sheets. Start with shared CSS foundations and header/filter normalization, then perform chart/table mobile-fit passes with a QA matrix. Keep brand tokens and current visual language, reduce inline styles and !important usage, and centralize duplicated JS helper logic."
 
 ## Notes on Team Sheets Exception
 Team Sheets is a valid exemption due to intrinsic matrix width and information density. It should still:
@@ -478,7 +481,7 @@ Team Sheets is a valid exemption due to intrinsic matrix width and information d
 Use the block below as the opening prompt in a fresh chat.
 
 ### Copy/Paste Starter Prompt
-You are implementing the plan in FRONTEND_HOUSE_STYLE_AND_MOBILE_PLAN.md for the EGRFC stats frontend.
+You are implementing the plan in docs/plans/frontend-house-style-and-mobile.md for the EGRFC stats frontend.
 
 Execution requirements:
 1. Work in phased commits following Phase 0 through Phase 6.

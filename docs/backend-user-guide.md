@@ -2,6 +2,13 @@
 
 This guide explains how the EGRFC stats backend is put together, which scripts do what, how data flows into the website, and how to rebuild, test, and publish the site after updating data.
 
+Run commands from the repository root in an environment set up as described in
+the [README](../README.md). Google Sheets access needs
+`python/client_secret.json`; a routine update uses local Pitchero caches unless
+refresh is explicitly requested. The
+[backend contract](reference/backend.md) describes the table layers. The
+[Explorer](rfu-club-history.md) has its own independent RFU data pipeline.
+
 ## 1. What the backend does
 
 The backend combines several rugby data sources into a canonical DuckDB database and a set of JSON exports for the static website.
@@ -14,11 +21,11 @@ Main source systems:
 
 Main outputs:
 
-- `/home/runner/work/egrfc-stats/egrfc-stats/data/egrfc_backend.duckdb`
-- `/home/runner/work/egrfc-stats/egrfc-stats/data/backend/*.json`
-- `/home/runner/work/egrfc-stats/egrfc-stats/data/charts/*.json`
+- `data/egrfc_backend.duckdb`
+- `data/backend/*.json`
+- `data/charts/*.json`
 
-These outputs are then consumed by the static HTML/JavaScript pages in the repository root and `/home/runner/work/egrfc-stats/egrfc-stats/js`.
+These outputs are then consumed by the static HTML/JavaScript pages in the repository root and `js`.
 
 ## 2. Main scripts and their roles
 
@@ -75,7 +82,7 @@ of E O'Donoghue is also explicitly recognised. The existing era-aware S Lindsay
 rule remains in season-level scorer processing; the try-position join uses the
 confirmed S Lindsay -> Sam Lindsay-McCall mapping within each match.
 
-### `/home/runner/work/egrfc-stats/egrfc-stats/python/data.py`
+### `python/data.py`
 
 Contains the `DataExtractor` class, which reads from Google Sheets and handles some upstream scraping logic.
 
@@ -91,7 +98,7 @@ Key methods:
 - `extract_pitchero_stats()` — reads or scrapes Pitchero season stats
 - `extract_pitchero_historic_team_sheets()` — scrapes historic Pitchero fixtures and lineups
 
-### `/home/runner/work/egrfc-stats/egrfc-stats/python/league_data.py`
+### `python/league_data.py`
 
 Builds and refreshes RFU-derived data.
 
@@ -105,7 +112,7 @@ Key functions:
 - `build_league_tables_json()` — exports league table JSON for the frontend
 - `get_current_season_label()` and `normalize_season_arg()` — support CLI refresh selection
 
-### `/home/runner/work/egrfc-stats/egrfc-stats/python/backend.py`
+### `python/backend.py`
 
 Owns the canonical backend model.
 
@@ -132,11 +139,11 @@ Important internal build methods:
 - `_build_squad_position_profiles()`
 - `_build_squad_continuity()`
 
-### `/home/runner/work/egrfc-stats/egrfc-stats/python/build_backend.py`
+### `python/build_backend.py`
 
 Small CLI wrapper around `build_backend()`. Use this when you want to build the canonical backend only.
 
-### `/home/runner/work/egrfc-stats/egrfc-stats/python/update.py`
+### `python/update.py`
 
 Operational entry point for a full refresh.
 
@@ -231,7 +238,7 @@ flowchart LR
 
 ### Backend JSON exports
 
-Pages and frontend modules fetch data from `/home/runner/work/egrfc-stats/egrfc-stats/data/backend/`.
+Pages and frontend modules fetch data from `data/backend/`.
 
 Examples:
 
@@ -244,7 +251,7 @@ Examples:
 
 ### Chart JSON exports
 
-`/home/runner/work/egrfc-stats/egrfc-stats/python/update.py` calls chart builders from `/home/runner/work/egrfc-stats/egrfc-stats/python/charts.py` to regenerate files in `/home/runner/work/egrfc-stats/egrfc-stats/data/charts/`.
+`python/update.py` calls chart builders from `python/charts.py` to regenerate files in `data/charts/`.
 
 Examples of chart functions run there:
 
@@ -263,42 +270,56 @@ Examples of chart functions run there:
 
 Run commands from:
 
-`/home/runner/work/egrfc-stats/egrfc-stats`
+`.`
 
 ### Build the canonical backend only
 
 ```bash
-python /home/runner/work/egrfc-stats/egrfc-stats/python/build_backend.py
+python python/build_backend.py
 ```
 
 Useful options:
 
 ```bash
-python /home/runner/work/egrfc-stats/egrfc-stats/python/build_backend.py --refresh-pitchero
-python /home/runner/work/egrfc-stats/egrfc-stats/python/build_backend.py --db-path data/egrfc_backend_alt.duckdb
-python /home/runner/work/egrfc-stats/egrfc-stats/python/build_backend.py --no-export
-python /home/runner/work/egrfc-stats/egrfc-stats/python/build_backend.py --strict-duplicate-audit
-python /home/runner/work/egrfc-stats/egrfc-stats/python/build_backend.py --no-supplemental-enrichment
+python python/build_backend.py --refresh-pitchero
+python python/build_backend.py --db-path data/egrfc_backend_alt.duckdb
+python python/build_backend.py --no-export
+python python/build_backend.py --strict-duplicate-audit
+python python/build_backend.py --no-supplemental-enrichment
 ```
 
 ### Run the full website data refresh
 
 ```bash
-python /home/runner/work/egrfc-stats/egrfc-stats/python/update.py --backend-mode canonical
+python python/update.py --backend-mode canonical
 ```
 
 Useful variants:
 
 ```bash
-python /home/runner/work/egrfc-stats/egrfc-stats/python/update.py --backend-mode canonical --skip-rfu-refresh
-python /home/runner/work/egrfc-stats/egrfc-stats/python/update.py --backend-mode canonical --refresh-pitchero
-python /home/runner/work/egrfc-stats/egrfc-stats/python/update.py --backend-mode canonical --rfu-all
-python /home/runner/work/egrfc-stats/egrfc-stats/python/update.py --backend-mode canonical --rfu-season 2025/26
-python /home/runner/work/egrfc-stats/egrfc-stats/python/update.py --backend-mode canonical --rfu-squad 1
-python /home/runner/work/egrfc-stats/egrfc-stats/python/update.py --backend-mode canonical --rfu-season 2025/26 --rfu-squad 1
-python /home/runner/work/egrfc-stats/egrfc-stats/python/update.py --backend-mode canonical --rfu-all-teams
-python /home/runner/work/egrfc-stats/egrfc-stats/python/update.py --backend-mode canonical --rfu-matches-file data/matches_alt.json
+python python/update.py --backend-mode canonical --skip-rfu-refresh
+python python/update.py --backend-mode canonical --refresh-pitchero
+python python/update.py --backend-mode canonical --rfu-all
+python python/update.py --backend-mode canonical --rfu-season 2025/26
+python python/update.py --backend-mode canonical --rfu-squad 1
+python python/update.py --backend-mode canonical --rfu-season 2025/26 --rfu-squad 1
+python python/update.py --backend-mode canonical --rfu-all-teams
+python python/update.py --backend-mode canonical --rfu-matches-file data/matches_alt.json
+python python/update.py --backend-mode canonical --rfu-league-wide --rfu-season 2026/27
 ```
+
+The default update refreshes the current RFU season, builds the canonical
+backend, syncs headshots, and regenerates chart and league-table exports.
+`--rfu-all-teams` retries missing lineups for EG-tracked fixtures;
+`--rfu-league-wide` additionally fetches other clubs' fixtures and available
+lineups in the selected EG divisions. Add `--rfu-squad 1` or `2` to restrict
+the squad, or `--rfu-all` to refresh every configured season. This may make
+many requests. `--skip-rfu-refresh` also skips RFU league-table scraping.
+
+On an approved network with HTTPS inspection, `--system-certificates` opts into
+the system trust store on Python 3.10+ without disabling certificate validation.
+Only use it when the network and installed certificates are trusted. A 403
+response is a separate access issue.
 
 ### Headshots only
 
@@ -314,18 +335,18 @@ Recommended sequence:
 2. Run the full update:
 
    ```bash
-   python /home/runner/work/egrfc-stats/egrfc-stats/python/update.py --backend-mode canonical
+   python python/update.py --backend-mode canonical
    ```
 
 3. If you only need the backend rebuilt, run:
 
    ```bash
-   python /home/runner/work/egrfc-stats/egrfc-stats/python/build_backend.py
+   python python/build_backend.py
    ```
 
 4. Review the regenerated outputs:
-   - `/home/runner/work/egrfc-stats/egrfc-stats/data/backend/*.json`
-   - `/home/runner/work/egrfc-stats/egrfc-stats/data/charts/*.json`
+   - `data/backend/*.json`
+   - `data/charts/*.json`
 
 5. Open key site pages locally and check that the updated data appears correctly.
 
@@ -337,12 +358,12 @@ Run:
 
 ```bash
 python -m py_compile \
-  /home/runner/work/egrfc-stats/egrfc-stats/python/backend.py \
-  /home/runner/work/egrfc-stats/egrfc-stats/python/build_backend.py \
-  /home/runner/work/egrfc-stats/egrfc-stats/python/update.py \
-  /home/runner/work/egrfc-stats/egrfc-stats/python/league_data.py
+  python/backend.py \
+  python/build_backend.py \
+  python/update.py \
+  python/league_data.py
 
-python -m unittest discover -s /home/runner/work/egrfc-stats/egrfc-stats/tests -p "test_*.py" -v
+python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
 ### Frontend checks
@@ -351,7 +372,7 @@ There is no separate frontend build step. The site is static.
 
 After data regeneration:
 
-- open `/home/runner/work/egrfc-stats/egrfc-stats/index.html`
+- open `index.html`
 - spot-check:
   - player pages
   - squad stats
@@ -360,7 +381,9 @@ After data regeneration:
   - database explorer
 - confirm that charts load and filters still work
 
-If you prefer, serve the repository with a simple local static file server rather than opening files directly.
+Serve the repository with `python -m http.server 8765` and visit
+`http://localhost:8765/`; browser fetches may fail when opening files directly.
+For frontend regression tests, run `node --test tests/*.mjs`.
 
 ## 9. How publishing works
 
@@ -368,11 +391,11 @@ Publishing is handled by GitHub Actions.
 
 Relevant workflows:
 
-- `/home/runner/work/egrfc-stats/egrfc-stats/.github/workflows/ci.yml`
+- `.github/workflows/ci.yml`
   - runs compile checks and unit tests
   - triggers on pushes to `main` and on pull requests
 
-- `/home/runner/work/egrfc-stats/egrfc-stats/.github/workflows/static.yaml`
+- `.github/workflows/static.yaml`
   - deploys the static site to GitHub Pages
   - currently triggers on pushes to `master`
   - can also be run manually with `workflow_dispatch`
@@ -383,13 +406,13 @@ After updating data:
 
 1. **Build/update data**
    ```bash
-   python /home/runner/work/egrfc-stats/egrfc-stats/python/update.py --backend-mode canonical
+   python python/update.py --backend-mode canonical
    ```
 
 2. **Run tests**
    ```bash
-   python -m py_compile /home/runner/work/egrfc-stats/egrfc-stats/python/backend.py /home/runner/work/egrfc-stats/egrfc-stats/python/build_backend.py /home/runner/work/egrfc-stats/egrfc-stats/python/update.py /home/runner/work/egrfc-stats/egrfc-stats/python/league_data.py
-   python -m unittest discover -s /home/runner/work/egrfc-stats/egrfc-stats/tests -p "test_*.py" -v
+   python -m py_compile python/backend.py python/build_backend.py python/update.py python/league_data.py
+   python -m unittest discover -s tests -p "test_*.py" -v
    ```
 
 3. **Check the site locally**
@@ -411,4 +434,6 @@ After updating data:
 - Pitchero refresh is optional and should only be used when you intentionally want to refresh cached Pitchero-derived data.
 - RFU refresh can be limited by season and squad to reduce unnecessary work.
 - DuckDB allows only one writer to a database file at a time; if needed, use an alternate DB path such as `data/egrfc_backend_alt.duckdb`.
+- Keep notebooks and long-running inspection connections read-only. Point
+  subsequent inspection at whichever database was most recently built.
 - The backend and frontend are tightly linked through exported JSON contracts, so backend changes should always be followed by a quick site check.

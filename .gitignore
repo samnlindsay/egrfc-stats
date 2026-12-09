@@ -70,3 +70,10 @@ client_secret.json
 
 # Generated report artifacts
 reports/generated/
+
+# Standalone RFU club history cache and exports
+data/rfu_club_history/
+
+# Scratch chart exports from interactive notebooks
+data/charts/dev/
+data/charts/_validation/

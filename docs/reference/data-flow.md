@@ -1,5 +1,9 @@
 # EGRFC Stats Data Pipeline - Complete Data Flow
 
+This is a historical architecture walkthrough and may not reflect every current
+source or export. Use [the backend guide](../backend-user-guide.md) and the code
+for current workflows.
+
 ## High-Level Architecture
 
 ```

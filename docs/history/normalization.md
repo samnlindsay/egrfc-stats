@@ -1,5 +1,8 @@
 # Data Normalization - Standards and Reference
 
+Historical refactoring notes; implementation details and proposed changes may
+be outdated. See the current helpers in [python/utils](../../python/utils/).
+
 This document specifies the canonical approach for each type of data normalization in the EGRFC stats pipeline.
 
 ## Overview

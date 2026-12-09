@@ -37,25 +37,24 @@ fails with the candidates listed; add the missing discriminator or update the
 backend first. The match needs completed scores and set-piece data for both teams.
 The workbook owner must share each new file with the service account as Viewer.
 
-## Fetch and report
+## Generate a report
 
-The notebook fetches a missing snapshot automatically. To refresh one explicitly
-from the repository root, select the registered match by date and squad or by
-canonical game ID:
+From the repository root, generate a dashboard, individual PDF and combined PDF:
 
 ```bash
-python -m python.in_game_stats --date 2026-10-17 --squad 1st
-python -m python.in_game_stats --report 2026-10-17_1st_Horsham
+python -m python.in_game_report
+python -m python.in_game_report --date 2026-10-17 --squad 1st
+python -m python.in_game_report --report 2026-10-17_1st_Horsham
+python -m python.in_game_report --report 2026-10-17_1st_Horsham --refresh
 ```
 
-Run `python/in_game_stats_exploration.ipynb` from top to bottom in the project's
-Python environment. If the selected sheet has no local snapshot, the notebook
-automatically fetches and saves it; a separate command is optional.
-It selects the newest registry entry by default; set `REPORT_ID` to a registered
-canonical game ID to regenerate an older report. Set `REFRESH_FROM_DRIVE = True` to fetch
-and save a fresh read-only snapshot, or leave it `False` to reuse an existing
-snapshot. The notebook checks that the snapshot belongs to
-the selected file and fixture before generating anything.
+With no selector, the last entry in the registry is used. A missing snapshot is
+fetched automatically; `--refresh` fetches it again. Cached snapshots are checked
+against the selected source and fixture. Use `--date` with `--squad` or
+`--opposition` (or both to disambiguate), or use `--report GAME_ID`.
+Options `--credentials PATH`, `--registry PATH` and `--output-dir PATH` override
+the credentials, registry and **root** directory for all match and combined
+outputs. The notebook is optional and intended only for interactive exploration.
 
 Per-match outputs are kept under the ignored
 `reports/generated/in_game_stats/GAME_ID/` directory:
@@ -64,12 +63,13 @@ Per-match outputs are kept under the ignored
 - `in_game_stats.json`: source metadata, fetch time, warnings and normalized tables.
 - `summary.csv`, `possession.csv`, `events.csv`: the same normalized records.
 - `charts/`: standalone Vega-Lite specifications for that report.
-- `notebook/GAME_ID.html` and `notebook/GAME_ID.json`: the match dashboard and
-  its underlying values and provenance.
+- `dashboard/GAME_ID.html` and `dashboard/GAME_ID.json`: the match dashboard and
+  its underlying values and provenance. This directory also contains standalone
+  chart previews and the tackle summary CSV.
 - `GAME_ID.pdf`: a single-page landscape PDF in the game folder, generated when
-  the notebook runs. Notebook execution does not create a PNG.
+  the command runs. No PNG is generated.
 
-Each notebook run also refreshes `reports/generated/in_game_stats/all_in_game_reports.pdf`,
+Each report run also refreshes `reports/generated/in_game_stats/all_in_game_reports.pdf`,
 combining existing registered match PDFs in match-date order. Registered matches
 without an available PDF or without a resolvable canonical fixture are listed in
 the output and omitted until their individual reports are generated. To rebuild
@@ -84,19 +84,18 @@ dependencies and, if no Chromium-based browser is installed, run
 `python -m playwright install chromium` in the same environment. An installed
 Chrome or Edge is also supported; set `CHROME_BIN` to its executable if it is not
 automatically detected. To recreate a PDF from an existing dashboard without
-rerunning the notebook:
+regenerating the report:
 
 ```bash
-python -m python.in_game_stats_pdf reports/generated/in_game_stats/GAME_ID/notebook/GAME_ID.html reports/generated/in_game_stats/GAME_ID/GAME_ID.pdf
+python -m python.in_game_stats_pdf reports/generated/in_game_stats/GAME_ID/dashboard/GAME_ID.html reports/generated/in_game_stats/GAME_ID/GAME_ID.pdf
 ```
 
-CLI options include `--credentials PATH`, `--registry PATH` and `--output-dir
-PATH`. The old `--file-id` and `--game-id` options remain available without
-registered report selectors, for ad-hoc extraction; that mode is not used by the
-report notebook. Use `--date` with `--squad` or `--opposition`; supply both if
-needed to disambiguate. Use `--report GAME_ID` instead when the canonical ID is
-known. Previously generated file-ID directories are left intact; when a matching
-snapshot exists there the notebook verifies and copies it into the new directory.
+For extraction without generating a report, the existing
+`python -m python.in_game_stats` CLI still supports registered selectors and the
+legacy `--file-id` / `--game-id` options. Previously generated file-ID directories
+are left intact; the report command verifies and copies a matching legacy
+snapshot into the game-ID directory. Existing `notebook/` output directories are
+not removed; newly generated dashboards go into `dashboard/`.
 
 Each normalized row includes the source file ID, worksheet, one-based row number
 and optional `game_id`. Missing values remain null; numeric zero is preserved.
@@ -149,4 +148,4 @@ or replace existing statistics. Unexpected extra worksheets are reported;
 missing/empty required tables or malformed values raise errors with source
 locations. Do not treat the summary blocks as independent matches.
 
-Offline tests: `python -m unittest discover -s tests -p 'test_in_game_stats.py'`.
+Offline tests: `python -m unittest discover -s tests -p 'test_in_game*.py'`.

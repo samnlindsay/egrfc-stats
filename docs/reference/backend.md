@@ -1,5 +1,8 @@
 # EGRFC Canonical Backend
 
+For setup and current commands, start with the
+[backend and website update guide](../backend-user-guide.md).
+
 This backend is the canonical data model for powering website tables and charts.
 
 It is designed to support both:
@@ -17,14 +20,14 @@ Current operating mode is cache-first for Pitchero-derived data:
 Run from project root:
 
 ```bash
-./env/bin/python python/build_backend.py
+python python/build_backend.py
 ```
 
 Optional flags:
 
 ```bash
-./env/bin/python python/build_backend.py --refresh-pitchero
-./env/bin/python python/build_backend.py --no-export
+python python/build_backend.py --refresh-pitchero
+python python/build_backend.py --no-export
 ```
 
 ## Update runbook
@@ -32,7 +35,7 @@ Optional flags:
 ### Standard database update (no Pitchero web)
 
 ```bash
-./env/bin/python python/build_backend.py
+python python/build_backend.py
 ```
 
 This reads:
@@ -43,7 +46,7 @@ This reads:
 ### Explicit Pitchero refresh (only when required)
 
 ```bash
-./env/bin/python python/build_backend.py --refresh-pitchero
+python python/build_backend.py --refresh-pitchero
 ```
 
 This refreshes both Pitchero-derived caches from the web:
@@ -53,7 +56,7 @@ This refreshes both Pitchero-derived caches from the web:
 ### Chart regeneration from database
 
 ```bash
-./env/bin/python python/update.py --backend-mode canonical
+python python/update.py --backend-mode canonical
 ```
 
 This should be run after the backend build to regenerate chart JSON from canonical tables/views.

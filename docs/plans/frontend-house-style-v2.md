@@ -3,7 +3,7 @@
 ## Purpose
 This document translates prototype learnings into a practical design blueprint for the next site version.
 
-It complements the existing [FRONTEND_HOUSE_STYLE_AND_MOBILE_PLAN.md](FRONTEND_HOUSE_STYLE_AND_MOBILE_PLAN.md) and adds interaction-level standards discovered during UX prototyping.
+It complements the [frontend house style plan](frontend-house-style-and-mobile.md) and records interaction-level ideas discovered during UX prototyping. For current shared conventions see [AGENTS.md](../../AGENTS.md).
 
 ## Design Direction Summary
 1. Keep the current EGRFC brand identity, typography direction (PT Sans Narrow), and data-first visual style.

@@ -1,5 +1,8 @@
 # Data Pipeline Refactoring Roadmap
 
+Historical record of the completed refactoring, not a current work queue. For
+the current backend guide see [Backend and Website Update Guide](../backend-user-guide.md).
+
 ## Progress summary
 
 | Issue | Title | Status |
@@ -36,7 +39,7 @@ The EGRFC stats data generation pipeline (20K lines of Python) has accumulated s
 
 Three new documents created to support refactoring:
 
-### 1. [DATA_PIPELINE_AUDIT.md](DATA_PIPELINE_AUDIT.md)
+### 1. [DATA_PIPELINE_AUDIT.md](data-pipeline-audit.md)
 **What:** Detailed analysis of redundancy, inconsistencies, and unnecessary complexity
 
 **Key sections:**
@@ -52,7 +55,7 @@ Three new documents created to support refactoring:
 - **Deep dive:** Study each numbered section
 - **Reference:** Link to specific sections when discussing issues
 
-### 2. [DATA_FLOW.md](DATA_FLOW.md)
+### 2. [DATA_FLOW.md](../reference/data-flow.md)
 **What:** Complete data pipeline documentation showing how data flows from extraction to export
 
 **Key sections:**
@@ -74,7 +77,7 @@ Three new documents created to support refactoring:
 - **Debugging:** Check "Common Data Issues" table
 - **Onboarding:** New contributors should read this first
 
-### 3. [NORMALIZATION.md](NORMALIZATION.md)
+### 3. [NORMALIZATION.md](normalization.md)
 **What:** Specification and reference for all data normalization functions
 
 **Key sections:**
@@ -155,7 +158,7 @@ Player name mappings in:
 ### Issue 3: Unclear Data Flow with 8+ Intermediate Tables ✅
 **Severity:** MEDIUM | **Effort to fix:** MEDIUM | **Impact:** MEDIUM
 
-**Resolved:** Introduced explicit three-layer architecture. Added `int_game_candidates` (all source candidates with per-row conflict flags) and `int_games_resolved` (one winner per fixture with aggregated conflict summary). Both tables are persisted to DuckDB and exported for audit. `_build_games()` now consumes `int_games_resolved` to annotate canonical game rows with `_resolved_source`, `_resolved_winning_candidate_id`, `_resolved_conflict_count`. Documented all staging and intermediate tables in `python/backend.md`. 22 unit tests passing.
+**Resolved:** Introduced explicit three-layer architecture. Added `int_game_candidates` (all source candidates with per-row conflict flags) and `int_games_resolved` (one winner per fixture with aggregated conflict summary). Both tables are persisted to DuckDB and exported for audit. `_build_games()` now consumes `int_games_resolved` to annotate canonical game rows with `_resolved_source`, `_resolved_winning_candidate_id`, `_resolved_conflict_count`. Documented all staging and intermediate tables in the [backend contract](../reference/backend.md). 22 unit tests passing.
 
 ```
 Raw → Clean → Staged → Raw concat → Canonical → Enriched → Export
@@ -269,7 +272,7 @@ Risk of divergence if logic changes.
 - [x] Add `int_games_resolved` DDL + builder selecting winner per fixture
 - [x] Wire into `build()` and persist to DuckDB + JSON export
 - [x] Consume in `_build_games()` — annotate canonical rows with `_resolved_*` audit columns
-- [x] Document all staging + intermediate tables in `python/backend.md`
+- [x] Document all staging + intermediate tables in [the backend contract](../reference/backend.md)
 - [x] Add 6 unit tests for new tables (22 total passing)
 
 ### Phase 6: Frontend/backend contract ✅
@@ -301,8 +304,8 @@ All six issues are resolved. Key outcomes:
 
 ## Reference documents
 
-- **Data flow and pipeline stages** → [python/DATA_FLOW.md](python/DATA_FLOW.md)
-- **Audit findings** → [python/DATA_PIPELINE_AUDIT.md](python/DATA_PIPELINE_AUDIT.md)
-- **Normalization function reference** → [python/NORMALIZATION.md](python/NORMALIZATION.md)
-- **Backend table contract** → [python/backend.md](python/backend.md)
-- **Schema DDL reference** → [python/schema_contract.sql](python/schema_contract.sql)
+- **Data flow and pipeline stages** → [data-flow.md](../reference/data-flow.md)
+- **Audit findings** → [data-pipeline-audit.md](data-pipeline-audit.md)
+- **Historical normalization reference** → [normalization.md](normalization.md)
+- **Backend table contract** → [backend.md](../reference/backend.md)
+- **Schema DDL reference** → [python/schema_contract.sql](../../python/schema_contract.sql)

@@ -1,5 +1,8 @@
 # Data Pipeline Audit: Inconsistencies, Redundancy, and Complexity
 
+Historical audit from before the completed refactoring; findings and paths may
+no longer reflect the implementation. See [the roadmap](refactoring-roadmap.md).
+
 ## Executive Summary
 
 The EGRFC stats data pipeline (~20K lines of Python code) has become complex with significant redundancy and unclear data flows. This audit identifies critical areas for refactoring to improve clarity, maintainability, and correctness.
@@ -362,8 +365,8 @@ Frontend normalizes season labels but Python produces them in different formats:
 
 ### New Files
 - `python/utils/normalization.py` - Canonical normalization functions
-- `python/DATA_FLOW.md` - Complete pipeline documentation
-- `python/NORMALIZATION.md` - Normalization contract reference
+- [Data flow](../reference/data-flow.md) - historical pipeline documentation
+- [Normalization](normalization.md) - historical normalization notes
 
 ### Files to Update
 - `python/backend.py` - Import from utils, document intermediate stages
