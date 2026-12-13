@@ -2598,9 +2598,12 @@ def squad_overlap_chart(db, output_file='data/charts/squad_overlap.json'):
         return group
     
     # Group by season+unit and compute positions
-    summary_df = summary_df.groupby(['season', 'unit'], group_keys=False).apply(
-        compute_diverging_positions
-    ).reset_index()
+    summary_df = (
+        summary_df.set_index(['season', 'unit'])
+        .groupby(level=['season', 'unit'], group_keys=True)
+        .apply(compute_diverging_positions)
+        .reset_index()
+    )
 
     summary_df['label_position'] = (summary_df['percentage_start'] + summary_df['percentage_end']) / 2
     summary_df['label_color'] = summary_df['category'].map(
@@ -2819,7 +2822,7 @@ def team_sheets_chart(db, output_file='data/charts/team_sheets.json'):
                     ' ',
                     SPLIT_PART(P.player, ' ', 1),
                     ARRAY_TO_STRING(
-                        LIST_TRANSFORM(SPLIT(SPLIT_PART(P.player, ' ', 2), '-'), x -> SUBSTR(x, 1, 1)),
+                        [SUBSTR(x, 1, 1) FOR x IN SPLIT(SPLIT_PART(P.player, ' ', 2), '-')],
                         ''
                     )
                 ) AS player_label
@@ -2847,7 +2850,7 @@ def team_sheets_chart(db, output_file='data/charts/team_sheets.json'):
                     ' ',
                     SPLIT_PART(P.player, ' ', 1), -- FIRST NAME
                     ARRAY_TO_STRING(
-                        LIST_TRANSFORM(SPLIT(SPLIT_PART(P.player, ' ', 2), '-'), x -> SUBSTR(x, 1, 1)),
+                        [SUBSTR(x, 1, 1) FOR x IN SPLIT(SPLIT_PART(P.player, ' ', 2), '-')],
                         ''
                     )
                 ) AS player_label
@@ -2961,7 +2964,7 @@ def opposition_profile_team_sheets_chart(db, output_file='data/charts/opposition
                     ' ',
                     SPLIT_PART(P.player, ' ', 1),
                     ARRAY_TO_STRING(
-                        LIST_TRANSFORM(SPLIT(SPLIT_PART(P.player, ' ', 2), '-'), x -> SUBSTR(x, 1, 1)),
+                        [SUBSTR(x, 1, 1) FOR x IN SPLIT(SPLIT_PART(P.player, ' ', 2), '-')],
                         ''
                     )
                 ) AS player_label
@@ -2989,7 +2992,7 @@ def opposition_profile_team_sheets_chart(db, output_file='data/charts/opposition
                     ' ',
                     SPLIT_PART(P.player, ' ', 1),
                     ARRAY_TO_STRING(
-                        LIST_TRANSFORM(SPLIT(SPLIT_PART(P.player, ' ', 2), '-'), x -> SUBSTR(x, 1, 1)),
+                        [SUBSTR(x, 1, 1) FOR x IN SPLIT(SPLIT_PART(P.player, ' ', 2), '-')],
                         ''
                     )
                 ) AS player_label

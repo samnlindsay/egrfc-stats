@@ -315,6 +315,9 @@ backend, syncs headshots, and regenerates chart and league-table exports.
 lineups in the selected EG divisions. Add `--rfu-squad 1` or `2` to restrict
 the squad, or `--rfu-all` to refresh every configured season. This may make
 many requests. `--skip-rfu-refresh` also skips RFU league-table scraping.
+The table scraper requires the project's `lxml` dependency. If an RFU request or
+parse fails, the existing league standings are retained and may be stale; check
+the update logs before publishing.
 
 On an approved network with HTTPS inspection, `--system-certificates` opts into
 the system trust store on Python 3.10+ without disabling certificate validation.

@@ -19,6 +19,7 @@ function harness() {
     ];
     const errors = [];
     const context = vm.createContext({
+        window: {},
         document: {
             addEventListener() {},
             getElementById: id => elements.get(id),
@@ -43,6 +44,22 @@ function game(overrides = {}) {
         home_walkover: false, away_walkover: false, ...overrides,
     };
 }
+
+test('result colours preserve team selection for generated and legacy parameter names', () => {
+    const { context } = harness();
+    for (const name of ['param_7c277a4a20c43464', 'param_12']) {
+        const spec = {
+            params: [{ name, select: { type: 'point', fields: ['home_team'] } }],
+            layer: [{ mark: { type: 'rect' }, encoding: {} }],
+        };
+        const updated = context._ltApplyColourEncoding(spec, 'result');
+        const tests = updated.layer[0].encoding.opacity.condition.map(condition => condition.test);
+        assert.ok(tests.every(condition => condition.includes(`${name}.home_team`)));
+        assert.ok(tests.every(condition => condition.includes('datum.away_team')));
+        assert.equal(updated.layer[0].encoding.opacity.value, 0.1);
+        assert.equal(spec.layer[0].encoding.opacity, undefined);
+    }
+});
 
 test('form keeps the last five completed results oldest to newest, for both teams', () => {
     const { context } = harness();

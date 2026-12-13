@@ -1,0 +1,42 @@
+{
+    "match_id": "1292399",
+    "season": "2026-2027",
+    "league": "Counties 2 Sussex",
+    "tracked_squad": "1st",
+    "date": "2026-12-12",
+    "teams": [
+        "Burgess Hill",
+        "East Grinstead"
+    ],
+    "score": [
+        0,
+        53
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/3659.png",
+        "https://images.englandrugby.com/club_images/7134.png"
+    ],
+    "players": [
+        {},
+        {
+            "15": "Oliver Lewis",
+            "14": "Jude Lavender",
+            "13": "Name withheld",
+            "12": "Tom Mooney",
+            "11": "Alistair Moffatt",
+            "10": "Luke Maker",
+            "9": "Daniel Harding",
+            "8": "Rory evans",
+            "7": "John Peaty",
+            "6": "Oscar Staples",
+            "5": "Samuel Lindsay-Mccall",
+            "4": "Dylan Hammocks",
+            "3": "George Beet",
+            "2": "Joshua Brimecombe",
+            "1": "Mark Oliver",
+            "S1": "Freddie Collingbourne",
+            "S2": "Matheus Gava",
+            "S3": "Adam Lane"
+        }
+    ]
+}

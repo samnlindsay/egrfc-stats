@@ -1338,6 +1338,13 @@ function _ltGetSelectedColourEncoding() {
 }
 
 function _ltDetectSelectionBinding(spec) {
+    const selection = spec?.params?.find(param =>
+        param?.select?.type === 'point' &&
+        param.select.fields?.includes('home_team') &&
+        /^[A-Za-z_$][\w$]*$/.test(param.name)
+    );
+    if (selection) return { paramName: selection.name, field: 'home_team' };
+
     const specText = JSON.stringify(spec || {});
     // Support both dot notation (param_N.field) and bracket notation (param_N['field'])
     const dotMatch = specText.match(/(param_\d+)\.([a-zA-Z_][a-zA-Z0-9_]*)/);

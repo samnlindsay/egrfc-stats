@@ -6,6 +6,7 @@ import random
 import re
 import time
 from datetime import datetime
+from io import StringIO
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -417,7 +418,7 @@ def fetch_league_table_for_season(team_id: int, season: str, timeout: int = 30,
 
     try:
         # Don't use index_col to ensure the rank/position column is preserved as a regular column
-        df = pd.read_html(str(tables[0]), index_col=None)[0]
+        df = pd.read_html(StringIO(str(tables[0])), index_col=None)[0]
     except Exception as exc:
         logging.error("Failed to parse league table HTML for season %s: %s", season, exc)
         return []
@@ -426,8 +427,8 @@ def fetch_league_table_for_season(team_id: int, season: str, timeout: int = 30,
 
     # Derive bonus points from try bonus + losing bonus columns when BP absent
     if "BP" not in df.columns:
-        tb = pd.to_numeric(df.get("TB", 0), errors="coerce").fillna(0)
-        lb = pd.to_numeric(df.get("LB", 0), errors="coerce").fillna(0)
+        tb = pd.to_numeric(df.get("TB", pd.Series(0, index=df.index)), errors="coerce").fillna(0)
+        lb = pd.to_numeric(df.get("LB", pd.Series(0, index=df.index)), errors="coerce").fillna(0)
         df["BP"] = (tb + lb).astype(int)
 
     # Retain only the canonical columns that exist in this table

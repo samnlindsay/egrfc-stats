@@ -14,6 +14,7 @@ dependencies = [
     "altair",
     "vl-convert-python",
     "beautifulsoup4",
+    "lxml",
     "requests",
     "truststore>=0.10; python_version >= '3.10'",
     "openpyxl",

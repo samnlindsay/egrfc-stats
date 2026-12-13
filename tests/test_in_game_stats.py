@@ -2,6 +2,7 @@
 
 from io import BytesIO, StringIO
 from contextlib import redirect_stdout
+import base64
 import json
 from pathlib import Path
 import sys
@@ -16,6 +17,7 @@ from requests import HTTPError
 
 from python.in_game_stats import InGameStatsSource, GOOGLE_SHEETS_MIME_TYPE, XLSX_MIME_TYPE, fetch_report_snapshot, load_report_registry, load_report_snapshot, main, parse_workbook, report_output_directory, resolve_report_fixture, select_registered_report, validate_report_snapshot
 from python.in_game_stats_pdf import browser_executable, combine_registered_reports, export_dashboard_pdf
+from python.in_game_instagram_layout import build_instagram_html
 
 
 def sample_snapshot() -> Dict[str, Any]:
@@ -78,6 +80,125 @@ class InGameStatsTests(unittest.TestCase):
             browser.touch()
             with patch.dict("os.environ", {"CHROME_BIN": str(browser)}):
                 self.assertEqual(browser_executable("/nonexistent"), str(browser))
+
+    def test_instagram_html_contains_all_match_stats(self) -> None:
+        """Keep the poster in 4:5 format with the fixture score and all key stats."""
+        payload = {
+            "game_id": "fixture",
+            "territory": {"Opposition": 0.4, "EG": 0.6}, "possession": {"Opposition": 0.3, "EG": 0.7},
+            "tackles": [
+                {"team": "Opposition", "Made": 8, "Missed": 2, "tackle_percentage": 0.8},
+                {"team": "EG", "Made": 9, "Missed": 1, "tackle_percentage": 0.9},
+            ],
+            "ruck_speed": [
+                {"team": "Opposition", "total": 10, "under_3_secs": 4, "over_3_secs": 6},
+                {"team": "EG", "total": 12, "under_3_secs": 5, "over_3_secs": 7},
+            ],
+            "scrums": [
+                {"team": "Opposition", "won": 1, "lost": 1, "total": 2}, {"team": "EG", "won": 2, "lost": 0, "total": 2},
+            ],
+            "lineouts": [
+                {"team": "Opposition", "won": 3, "lost": 1, "total": 4}, {"team": "EG", "won": 4, "lost": 1, "total": 5},
+            ],
+            "attacking": {
+                "Opposition": {"entries_22m": 3, "tries": 1, "tries_per_entry": 0.3, "points_per_entry": 2.0},
+                "EG": {"entries_22m": 5, "tries": 3, "tries_per_entry": 0.6, "points_per_entry": 4.0},
+            },
+        }
+        fixture = {
+            "game_id": "fixture", "date": "2026-10-17", "squad": "1st", "opposition": "Horsham II",
+            "opposition_club": "Horsham", "home_away": "A", "score_for": 60, "score_against": 33,
+            "competition": "League",
+        }
+        summary = []
+        for team, source_team, values in [
+            ("EG", "EG", {None: 10, "+": 4, "-": 3, "Miss": 1}),
+            ("Opposition", "Horsham II", {None: 10, "+": 2, "-": 4, "Miss": 2}),
+        ]:
+            summary.extend({"section": "Full Game", "period": "full_game", "metric": "Tackles",
+                            "team": source_team, "outcome": outcome, "count": count, "is_total": False}
+                           for outcome, count in values.items())
+        rendered = build_instagram_html(payload, fixture, b"club-crest", summary)
+        for expected in ["width:1080px;height:1350px", "Horsham", "60", "33", "Territory", "Possession", "Tackle Success", "Ruck Speed", "Set Piece Success"]:
+            self.assertIn(expected, rendered)
+        self.assertNotIn("BALL IN PLAY", rendered)
+        self.assertNotIn(">Attacking<", rendered)
+        self.assertNotIn(">METRIC<", rendered)
+        self.assertIn('y="58" text-anchor="middle" dominant-baseline="central" class="donut-value"', rendered)
+        self.assertIn('stroke-width="26"', rendered)
+        self.assertIn('<h2 aria-label="Tackle Success">Tackle<br>Success</h2>', rendered)
+        self.assertIn('<h2 aria-label="Ruck Speed">Ruck<br>Speed</h2>', rendered)
+        self.assertIn('<h2 aria-label="Set Piece Success">Set Piece<br>Success</h2>', rendered)
+        self.assertNotIn('class="shared-legend"', rendered)
+        for label in ("Dominant", "Neutral", "Passive", "Missed", "Won", "Lost", "&lt;3 secs", "3+ secs"):
+            self.assertIn(f'>{label}</tspan>', rendered)
+        self.assertIn('Dominant: 2, Neutral: 2, Passive: 4, Missed: 2', rendered)
+        self.assertEqual(rendered.count('class="set-piece-item"'), 4)
+        self.assertEqual(rendered.count('<b>Scrum</b>'), 2)
+        self.assertEqual(rendered.count('<b>Lineout</b>'), 2)
+        self.assertLess(rendered.index('<b>Scrum</b>'), rendered.index('<b>Lineout</b>'))
+        self.assertIn('.set-piece-side { height:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start }', rendered)
+        self.assertIn('.set-piece-item:last-child { align-self:end }', rendered)
+        self.assertIn('.set-piece-label { align-self:center }', rendered)
+        self.assertIn('.metric-section--tackle .metric-compare { transform:translateY(16px) }', rendered)
+        self.assertIn('.metric-section--ruck .metric-compare { transform:translateY(-16px) }', rendered)
+        self.assertIn('.set-piece-side:last-child { direction:rtl }', rendered)
+        self.assertIn('padding:0;display:grid;grid-template-rows:165px 182px 210px 264px 269px 260px', rendered)
+        self.assertIn('.metric-side .donut { width:224px;height:224px }', rendered)
+        self.assertLess(rendered.index('Points per entry</b>'), rendered.index('<h2 aria-label="Tackle Success">'))
+        self.assertIn('.set-piece-item:first-child>b { order:1 }', rendered)
+        self.assertIn('.score { text-align:center;font-size:96px;', rendered)
+        self.assertNotIn('class="score-label"', rendered)
+        self.assertIn('grid-template-rows:1fr 30px;padding-bottom:7px', rendered)
+        self.assertIn('.metric-section h2 { margin:0;text-align:center;font-size:32px;', rendered)
+        self.assertIn('.metric-section--tackle h2,.metric-section--ruck h2 { font-size:38px }', rendered)
+        self.assertIn('.metric-compare { width:90%;height:100%;margin:0 auto;', rendered)
+        self.assertIn('.attack-row { width:90%;margin:0 auto;', rendered)
+        background = Path(__file__).resolve().parents[1] / "img" / "EGRFC Background.png"
+        self.assertIn(base64.b64encode(background.read_bytes()).decode("ascii"), rendered)
+        self.assertIn('.poster::before { content:"";position:absolute;inset:165px 0 0;', rendered)
+        self.assertIn('.donut-count { font:bold 14px', rendered)
+        self.assertIn('.donut-segment-label { font:8px', rendered)
+        self.assertIn('.share-row { width:90%;margin:0 auto;', rendered)
+        self.assertIn('.share-row span { justify-self:center }', rendered)
+        self.assertIn('track.style.width = `${right - left}px`;', rendered)
+        self.assertIn('.share-track { width:calc(45% + 125px);height:30px;margin:0 auto;', rendered)
+        self.assertNotIn('<img ', rendered)
+        self.assertNotIn('class="team-logo', rendered)
+        self.assertEqual(rendered.count('class="share-metric"'), 2)
+        self.assertEqual(rendered.count('class="attack-row"'), 3)
+        self.assertNotIn('background:rgba(235,240,246', rendered)
+        self.assertNotIn('background:rgba(255,255,255,.50)', rendered)
+        self.assertNotIn('box-shadow:inset 0 1px', rendered)
+        self.assertIn('filter:drop-shadow(0 0 3px rgba(255,255,255,.65))', rendered)
+        self.assertIn('text-shadow:0 1px 3px #10172a', rendered)
+        self.assertIn('.donut { width:172px;height:172px;', rendered)
+        self.assertIn("flex-direction:column", rendered)
+        self.assertIn("align-items:center", rendered)
+        self.assertIn('class="donut-value">40%</text>', rendered)
+        self.assertIn('class="donut-value">42%</text>', rendered)
+        self.assertNotIn('class="donut-sub">made', rendered)
+        self.assertNotIn('class="donut-sub">won rate', rendered)
+        self.assertIn("Dominant", rendered)
+        self.assertIn("Neutral", rendered)
+        self.assertIn("Missed", rendered)
+        self.assertNotIn("Try rate", rendered)
+        self.assertLess(rendered.index("Tries</b>"), rendered.index("22m entries</b>"))
+        self.assertLess(rendered.index("22m entries</b>"), rendered.index("Points per entry</b>"))
+        self.assertEqual(rendered.count('class="donut"'), 8)
+        self.assertIn('<b class="score">33 - 60</b>', rendered)
+        self.assertLess(rendered.index('>Horsham</span>'), rendered.index('>East Grinstead</span>'))
+        fixture["home_away"] = "H"
+        home_rendered = build_instagram_html(payload, fixture, b"club-crest", summary)
+        self.assertIn('>East Grinstead</span><b class="score">60 - 33</b>', home_rendered)
+
+        fixture.update({"opposition": "Lewes", "opposition_club": "Lewes", "home_away": "H",
+                "score_for": 33, "score_against": 3})
+        lewes_summary = [dict(row, team="Lewes") if row["team"] == "Horsham II" else row
+                 for row in summary]
+        lewes_rendered = build_instagram_html(payload, fixture, b"club-crest", lewes_summary)
+        self.assertIn('<b class="score">33 - 3</b>', lewes_rendered)
+        self.assertNotIn('<img ', lewes_rendered)
 
     def test_combine_registered_pdfs_in_match_order(self) -> None:
         """Combine existing pages chronologically and disclose missing reports."""

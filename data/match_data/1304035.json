@@ -1,0 +1,58 @@
+{
+    "match_id": "1304035",
+    "season": "2026-2027",
+    "league": "Harvey's Brewery Counties 3 Sussex",
+    "tracked_squad": "2nd",
+    "date": "2026-12-12",
+    "teams": [
+        "Crowborough II",
+        "Uckfield"
+    ],
+    "score": [
+        7,
+        47
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/5919.png",
+        "https://images.englandrugby.com/club_images/23445.png"
+    ],
+    "players": [
+        {
+            "15": "Finley Vos",
+            "14": "Name withheld",
+            "13": "Charlie Moore",
+            "12": "Richard Flisik",
+            "11": "Callum Green",
+            "10": "Bradley Tucker",
+            "8": "Thomas Kent",
+            "7": "Alex Nowicki",
+            "6": "Freddie Simmons",
+            "5": "Henry Brooker",
+            "4": "Archie Chapman",
+            "3": "William Rockall",
+            "2": "James Crouch",
+            "1": "Gyan Rhodes"
+        },
+        {
+            "15": "Tom Messmer",
+            "14": "Piers Oliver",
+            "13": "Oisin Mcwalter",
+            "12": "Ethan Baldwin",
+            "11": "Ryan Bate",
+            "10": "Jordan Heir",
+            "9": "Adam Young",
+            "8": "Harvey Pratt",
+            "7": "Thomas Booth",
+            "6": "Jacob Bilton",
+            "5": "James Crisp",
+            "4": "Stephen Hartfield",
+            "3": "Charles Rumary",
+            "2": "Matthew Pratt",
+            "1": "Matthew Longhurst",
+            "S1": "Adam Palmer",
+            "S2": "James Edwards",
+            "S3": "James Dinnage",
+            "S4": "Rob Mayer"
+        }
+    ]
+}

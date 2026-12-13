@@ -1,0 +1,57 @@
+{
+    "match_id": "1292401",
+    "season": "2026-2027",
+    "league": "Counties 2 Sussex",
+    "tracked_squad": "1st",
+    "date": "2026-12-12",
+    "teams": [
+        "Brighton II",
+        "Shoreham"
+    ],
+    "score": [
+        24,
+        48
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/3218.png",
+        "https://images.englandrugby.com/club_images/19257.png"
+    ],
+    "players": [
+        {
+            "15": "Ralph Harris",
+            "14": "Ben Varley",
+            "13": "Tom Foster",
+            "12": "Charlie Maskrey",
+            "11": "Name withheld",
+            "10": "Jonah Parker",
+            "9": "Theo Hidalgo de Quintana",
+            "8": "Lucas Marsden",
+            "7": "Zak Ellenger",
+            "6": "Frederick Tilley",
+            "5": "Kameron Forward",
+            "4": "Andrew Rowlandson",
+            "3": "Andrew Forrester",
+            "2": "Oliver Gaston",
+            "1": "Max Belson",
+            "S1": "Darren Locke",
+            "S2": "David Ayres",
+            "S3": "Sean Shepherd"
+        },
+        {
+            "15": "Connor Fairhall",
+            "14": "Alfie Cawkwell",
+            "13": "Adam Fear",
+            "12": "Archie Winter",
+            "11": "Finnbar Broxup",
+            "10": "Harry Cracknell",
+            "9": "Ben French",
+            "8": "Thomas Miller",
+            "7": "Vinnie Bethune",
+            "6": "Mark Lavery",
+            "5": "Daryn Clarke",
+            "4": "George Thomas",
+            "3": "Christopher Reynolds",
+            "2": "Ryan Morlen"
+        }
+    ]
+}

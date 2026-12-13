@@ -1,0 +1,62 @@
+{
+    "match_id": "1304038",
+    "season": "2026-2027",
+    "league": "Harvey's Brewery Counties 3 Sussex",
+    "tracked_squad": "2nd",
+    "date": "2026-12-12",
+    "teams": [
+        "Crawley",
+        "Royals RFC"
+    ],
+    "score": [
+        41,
+        12
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/5807.png",
+        "https://images.englandrugby.com/club_images/94051.png"
+    ],
+    "players": [
+        {
+            "15": "Oscar Davies",
+            "14": "Dilip Thayagaraja",
+            "13": "Thomas Flack",
+            "12": "Conor Kelly",
+            "11": "Kai Marshall",
+            "10": "Patrick Dean",
+            "9": "Stephen Wilson",
+            "8": "Henry Nyinguro",
+            "7": "Mason Campbell",
+            "6": "Harry Hickmet",
+            "5": "Bradley Davies",
+            "4": "Joe Ball",
+            "3": "Nathan Cox",
+            "2": "Coby Coy",
+            "1": "Joel Fisher",
+            "S1": "William Ofosuhene",
+            "S2": "Kristian Dean",
+            "S3": "Henry Tyson",
+            "S4": "Jozef Boczek"
+        },
+        {
+            "15": "Jenson Holmes",
+            "14": "George Burke",
+            "13": "Finn Macfarlane",
+            "12": "Fraser George",
+            "11": "Corne Visagie",
+            "10": "Connor Welsh",
+            "9": "Connor Devenny",
+            "8": "Cameron Queree",
+            "7": "Matthew Boyd",
+            "6": "John James Le Feuvre",
+            "5": "Brodie Sutton",
+            "4": "Josh Twohig-Jones",
+            "3": "Name withheld",
+            "2": "Jack Lowe",
+            "1": "Tristan Burns",
+            "S1": "Patrick Crossley",
+            "S2": "Mark Johnston",
+            "S3": "Oscar England"
+        }
+    ]
+}

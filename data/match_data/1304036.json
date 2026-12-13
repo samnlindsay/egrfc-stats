@@ -1,0 +1,61 @@
+{
+    "match_id": "1304036",
+    "season": "2026-2027",
+    "league": "Harvey's Brewery Counties 3 Sussex",
+    "tracked_squad": "2nd",
+    "date": "2026-12-12",
+    "teams": [
+        "Worthing III",
+        "Pulborough II"
+    ],
+    "score": [
+        10,
+        31
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/127674.png",
+        "https://images.englandrugby.com/club_images/17257.png"
+    ],
+    "players": [
+        {
+            "15": "Dominic Clark",
+            "14": "Robert Bleker",
+            "13": "Max Tullett",
+            "12": "Ash Rowland",
+            "11": "Jack Noble",
+            "10": "Benjamin Champion-West",
+            "9": "Nicholas Choate",
+            "8": "Adam Clarke",
+            "7": "Dominic Phillips",
+            "6": "Keiron Gray",
+            "5": "Simon Miles",
+            "4": "Joshua Jayes",
+            "3": "Michael Leech",
+            "2": "Name withheld",
+            "1": "William Hipkin",
+            "S1": "Guy Houston",
+            "S2": "Paul Campbell",
+            "S3": "Gregory Ponce",
+            "S4": "Cameron Hancorn"
+        },
+        {
+            "15": "Jonathan Brookstein",
+            "14": "Shaye Elgar",
+            "13": "Oscar Gravell",
+            "12": "Tom Doherty",
+            "11": "Jack Corbett",
+            "10": "Richard Wilson",
+            "9": "Ivan Jones",
+            "8": "Charles Payne",
+            "7": "Brogan Jeffries",
+            "6": "Harry Dunk",
+            "5": "Charles Stephenson Coggan",
+            "4": "Joshua Fforde",
+            "3": "Joseph Billinghurst",
+            "2": "Samuel Mcsorley",
+            "1": "Daniel Greenfield",
+            "S1": "Keith Beckley",
+            "S2": "Oliver Lowdell"
+        }
+    ]
+}

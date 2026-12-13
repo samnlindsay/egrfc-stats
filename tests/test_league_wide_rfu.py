@@ -14,6 +14,7 @@ from python.league_data import (
     fetch_match_data,
     fetch_matches_from_results_page,
     get_url,
+    fetch_league_table,
     load_consolidated_matches,
     _parse_score_text,
     build_league_tables_json,
@@ -38,6 +39,46 @@ LEAGUE_HISTORY = pd.DataFrame(
 
 
 class LeagueWideRfuTests(unittest.TestCase):
+    @patch("python.rfu_team_data.requests.get")
+    def test_table_refresh_parses_rfu_html_and_replaces_stale_standings(self, request_get):
+        response = Mock()
+        response.text = (
+            "<table><tr><th>#</th><th>TEAM</th><th>P</th><th>W</th>"
+            "<th>D</th><th>L</th><th>PF</th><th>PA</th><th>+/-</th><th>Pts</th></tr>"
+            "<tr><td>1</td><td>East Grinstead</td><td>9</td><td>9</td>"
+            "<td>0</td><td>0</td><td>400</td><td>80</td><td>320</td><td>42</td></tr></table>"
+        )
+        request_get.return_value = response
+        history = pd.DataFrame([{
+            "season": "2026/27", "squad": "1st", "league": "Counties 2 Sussex",
+            "competition_id": 261, "division_id": 75873,
+        }])
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output = Path(temp_dir) / "league_tables.json"
+            output.write_text(json.dumps({
+                "seasons": ["2026/27"],
+                "2026/27": {"1": {"tables": [{"team": "Old", "played": 8}]}},
+            }))
+            result = build_league_tables_json(
+                output_file=str(output), league_history_df=history, seasons=["2026/27"]
+            )
+            row = result["2026/27"]["1"]["tables"][0]
+            self.assertEqual((row["team"], row["played"], row["pointsDifference"]), ("East Grinstead", 9, 320))
+            self.assertEqual(row["bonusPoints"], 0)
+            self.assertEqual(json.loads(output.read_text()), result)
+
+    @patch("python.league_data.time.sleep")
+    @patch("python.league_data.get_url", return_value="https://example.test")
+    @patch("python.league_data.requests.get")
+    def test_csv_league_table_parser_accepts_html(self, request_get, _get_url, _sleep):
+        request_get.return_value.text = (
+            "<table><tr><th>TEAM</th><th>+/-</th></tr>"
+            "<tr><td>East Grinstead</td><td>320</td></tr></table>"
+        )
+        result = fetch_league_table(squad=1, season="2026/27")
+        self.assertEqual(result.loc[0, "TEAM"], "East Grinstead")
+        self.assertEqual(result.loc[0, "PD"], 320)
+
     @patch("python.charts._load_league_table_rank_map", return_value={})
     def test_results_matrix_handles_uneven_home_and_away_coverage(self, _rank_map):
         with tempfile.TemporaryDirectory() as temp_dir:

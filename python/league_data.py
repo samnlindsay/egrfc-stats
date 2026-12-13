@@ -11,6 +11,7 @@ import random
 import re
 import glob
 from datetime import datetime
+from io import StringIO
 from urllib.parse import parse_qs, urlparse
 from pathlib import Path
 
@@ -989,7 +990,7 @@ def fetch_league_table(squad=1, season="2025/26", league_history_df=None):
         
         soup = BeautifulSoup(response.text, 'html.parser')
         table = soup.find_all('table')[0]
-        df = pd.read_html(str(table))[0]
+        df = pd.read_html(StringIO(str(table)))[0]
         df.rename(columns={"+/-": "PD"}, inplace=True)
     except requests.RequestException as e:
         print(f"Error fetching data: {e}")
@@ -1807,7 +1808,11 @@ def build_league_tables_json(
             )
             
             if not table_rows:
-                logging.warning("No league table data returned for %s %s", season_slash, squad_label)
+                logging.warning(
+                    "No league table data returned for %s %s; existing standings will be retained if available",
+                    season_slash,
+                    squad_label,
+                )
                 continue
             
             # Add to league_data

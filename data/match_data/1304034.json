@@ -1,0 +1,46 @@
+{
+    "match_id": "1304034",
+    "season": "2026-2027",
+    "league": "Harvey's Brewery Counties 3 Sussex",
+    "tracked_squad": "2nd",
+    "date": "2026-12-12",
+    "teams": [
+        "East Grinstead II",
+        "Haywards Heath II"
+    ],
+    "score": [
+        5,
+        45
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/7136.png",
+        "https://images.englandrugby.com/club_images/9777.png"
+    ],
+    "players": [
+        {
+            "15": "James Randall",
+            "14": "James Bull",
+            "9": "Lukis Waite"
+        },
+        {
+            "15": "Roscoe Atkins",
+            "14": "Thomas Farmer",
+            "13": "Stefan Duda",
+            "12": "Christopher Neill",
+            "11": "Rory Robinson",
+            "10": "James Taylor",
+            "9": "Alexander Chard",
+            "8": "Ellis Dubois",
+            "7": "Jacob Bates",
+            "6": "Aaronn Boczek",
+            "5": "Henry Dickson",
+            "4": "Archie Francis",
+            "3": "Martin Mcdonagh",
+            "2": "Harrison Thomas Edwards",
+            "1": "Taylor Seymour",
+            "S1": "Kevin Mcdonald",
+            "S2": "Zack Davies",
+            "S3": "Stanley Bradford"
+        }
+    ]
+}

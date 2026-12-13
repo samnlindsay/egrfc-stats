@@ -68,6 +68,10 @@ Per-match outputs are kept under the ignored
   chart previews and the tackle summary CSV.
 - `GAME_ID.pdf`: a single-page landscape PDF in the game folder, generated when
   the command runs. No PNG is generated.
+- `GAME_ID-instagram.png`: a 1080×1350 portrait graphic with the score and key
+  in-game stats, generated from the existing dashboard summary. It uses home on
+  the left, away on the right, full-width territory/possession bars, and paired
+  tackle, ruck-speed, scrum and lineout donuts. Available club logos are included.
 
 Each report run also refreshes `reports/generated/in_game_stats/all_in_game_reports.pdf`,
 combining existing registered match PDFs in match-date order. Registered matches
@@ -89,6 +93,16 @@ regenerating the report:
 ```bash
 python -m python.in_game_stats_pdf reports/generated/in_game_stats/GAME_ID/dashboard/GAME_ID.html reports/generated/in_game_stats/GAME_ID/GAME_ID.pdf
 ```
+
+Generate Instagram PNGs for every registered match with a generated dashboard:
+
+```bash
+python -m python.in_game_stats_instagram
+```
+
+Use `--game-id CANONICAL_GAME_ID` to generate one match. Each PNG is saved
+directly in its game folder; a same-size HTML preview is saved in `notebook/`.
+The graphic is 1080×1350 (4:5), suitable for an Instagram portrait post.
 
 For extraction without generating a report, the existing
 `python -m python.in_game_stats` CLI still supports registered selectors and the

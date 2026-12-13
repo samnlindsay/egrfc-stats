@@ -1,0 +1,55 @@
+{
+    "match_id": "1292402",
+    "season": "2026-2027",
+    "league": "Counties 2 Sussex",
+    "tracked_squad": "1st",
+    "date": "2026-12-12",
+    "teams": [
+        "Eastbourne II",
+        "Horsham II"
+    ],
+    "score": [
+        22,
+        71
+    ],
+    "logos": [
+        "https://images.englandrugby.com/club_images/7213.png",
+        "https://images.englandrugby.com/club_images/10450.png"
+    ],
+    "players": [
+        {
+            "15": "Name withheld",
+            "14": "Teddy Groves",
+            "13": "Harrison Bourne",
+            "12": "Owen Parkins",
+            "11": "Michael Morehen",
+            "10": "Layton Smith",
+            "9": "Konrad Oneill",
+            "8": "William Hipperson",
+            "7": "Trystan Mocke",
+            "6": "Alun Cranch",
+            "5": "Aitor Salas Blazquez",
+            "4": "Jens Welford",
+            "3": "John Welbourne",
+            "2": "Ben Gower",
+            "1": "Luke Thomas",
+            "S1": "Connor Barnes",
+            "S2": "Alexander Wadley",
+            "S3": "Jake Lovett"
+        },
+        {
+            "15": "Harvey Brock",
+            "14": "Ryan Pearce",
+            "13": "James Millsom",
+            "12": "Chae Sakakini",
+            "11": "Sammy Shepherd",
+            "10": "Joe Johnson",
+            "9": "Josiah Walker",
+            "8": "Charlie Lewis",
+            "7": "Bertie Holwell",
+            "6": "Oliver White",
+            "5": "Joshua Hedger",
+            "4": "Nicholas Bell"
+        }
+    ]
+}
